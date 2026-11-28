@@ -7,6 +7,101 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mobility | Maimouna Dieng</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .journey-page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 65px 25px 80px;
+        }
+
+        .journey-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .journey-eyebrow {
+            color: #79543B;
+            letter-spacing: 4px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .journey-heading h1 {
+            color: #4B3326;
+            font-size: clamp(30px, 5vw, 46px);
+            margin: 15px 0;
+        }
+
+        .journey-title-line {
+            width: 65px;
+            height: 3px;
+            background: #79543B;
+            margin: 20px auto;
+        }
+
+        .journey-heading p {
+            color: #79543B;
+            font-size: 17px;
+        }
+
+        .journey-description {
+            max-width: 850px;
+            margin: 40px auto 35px;
+            padding: 25px 30px;
+            background: #F7F3ED;
+            border-left: 4px solid #79543B;
+            border-radius: 5px;
+        }
+
+        .journey-description p {
+            color: #4B3326;
+            font-size: 16px;
+            line-height: 1.9;
+            margin: 0;
+        }
+
+        .journey-map-frame {
+            width: 100%;
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 12px;
+            background: #F7F3ED;
+            border: 1px solid #E9DDCE;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(75, 51, 38, 0.08);
+        }
+
+        .journey-map {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .journey-map svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        @media (max-width: 600px) {
+            .journey-page {
+                padding: 40px 15px 55px;
+            }
+
+            .journey-description {
+                padding: 20px;
+            }
+
+            .journey-description p {
+                font-size: 14px;
+            }
+
+            .journey-map-frame {
+                padding: 5px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -26,7 +121,6 @@
 
     <main class="journey-page">
 
-        <!-- PAGE HEADING -->
         <header class="journey-heading">
             <span class="journey-eyebrow">MOBILITY</span>
             <h1>My International Journey</h1>
@@ -34,7 +128,7 @@
             <p>From Dakar to Toulouse — a journey of learning and discovery.</p>
         </header>
 
-        <!-- EXPLANATORY TEXT FIRST -->
+        <!-- EXPLANATORY TEXT -->
         <section class="journey-description">
             <p>
                 As an international student, moving from Dakar to Toulouse
@@ -44,14 +138,18 @@
             </p>
         </section>
 
-        <!-- MAP AFTER THE TEXT -->
+        <!-- MAP -->
         <section class="journey-map-frame">
             <div class="journey-map">
 
-                <svg viewBox="0 0 1000 480"
-                     xmlns="http://www.w3.org/2000/svg"
-                     role="img"
-                     aria-label="Illustrated journey from Dakar, Senegal to Toulouse, France">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 1000 480"
+                    width="100%"
+                    height="auto"
+                    preserveAspectRatio="xMidYMid meet"
+                    role="img"
+                    aria-label="Illustrated route from Dakar, Senegal to Toulouse, France">
 
                     <defs>
                         <pattern id="mapDots" width="22" height="22"
@@ -61,118 +159,100 @@
                         </pattern>
                     </defs>
 
-                    <!-- Background -->
                     <rect width="1000" height="480" rx="22"
                           fill="#F7F3ED"/>
+
                     <rect width="1000" height="480" rx="22"
                           fill="url(#mapDots)"/>
 
-                    <!-- Decorative land shapes -->
-                    <g fill="#D9C8B5" opacity="0.72">
-                        <!-- Africa -->
-                        <path d="M470 115
-                        L530 105 570 125 590 165
-                        575 205 560 245 535 290
-                        510 350 485 330 465 285
-                        445 240 430 195 440 150 Z"/>
+                    <!-- World map illustration -->
+                    <g fill="#D9C8B5" opacity="0.85">
 
-                        <!-- Europe -->
-                        <path d="M455 65
-                        L500 50 545 65 565 90
-                        550 115 520 125 490 110
-                        465 125 440 105 Z"/>
+                        <path d="M470 115 L530 105 570 125 590 165
+                        575 205 560 245 535 290 510 350
+                        485 330 465 285 445 240 430 195 440 150 Z"/>
 
-                        <!-- South America -->
-                        <path d="M260 180
-                        L300 190 320 225 310 270
-                        295 320 275 365 255 335
-                        245 285 250 235 Z"/>
+                        <path d="M455 65 L500 50 545 65 565 90
+                        550 115 520 125 490 110 465 125 440 105 Z"/>
 
-                        <!-- North America -->
-                        <path d="M100 75
-                        L160 55 215 75 235 110
-                        210 145 175 155 140 130
-                        105 125 80 100 Z"/>
+                        <path d="M260 180 L300 190 320 225 310 270
+                        295 320 275 365 255 335 245 285 250 235 Z"/>
 
-                        <!-- Asia -->
-                        <path d="M575 65
-                        L660 45 750 65 805 100
-                        780 140 720 150 670 125
-                        610 130 565 105 Z"/>
+                        <path d="M100 75 L160 55 215 75 235 110
+                        210 145 175 155 140 130 105 125 80 100 Z"/>
 
-                        <!-- Australia -->
-                        <path d="M745 285
-                        L800 275 835 300 815 335
-                        765 345 735 320 Z"/>
+                        <path d="M575 65 L660 45 750 65 805 100
+                        780 140 720 150 670 125 610 130 565 105 Z"/>
+
+                        <path d="M745 285 L800 275 835 300
+                        815 335 765 345 735 320 Z"/>
+
                     </g>
 
-                    <!-- Flight route -->
-                    <path d="M475 225
-                             C470 155 490 105 555 92"
+                    <!-- Route -->
+                    <path d="M475 225 C470 155 490 105 555 92"
                           fill="none"
                           stroke="#79543B"
                           stroke-width="4"
                           stroke-dasharray="10 10"
                           stroke-linecap="round"/>
 
-                    <!-- Dakar location -->
-                    <circle cx="475" cy="225" r="13"
-                            fill="#79543B"/>
-                    <circle cx="475" cy="225" r="6"
-                            fill="#FFFFFF"/>
+                    <!-- Dakar marker -->
+                    <circle cx="475" cy="225" r="15" fill="#79543B"/>
+                    <circle cx="475" cy="225" r="7" fill="#FFFFFF"/>
 
-                    <!-- Toulouse location -->
-                    <circle cx="555" cy="92" r="13"
-                            fill="#79543B"/>
-                    <circle cx="555" cy="92" r="6"
-                            fill="#FFFFFF"/>
+                    <!-- Toulouse marker -->
+                    <circle cx="555" cy="92" r="15" fill="#79543B"/>
+                    <circle cx="555" cy="92" r="7" fill="#FFFFFF"/>
 
-                    <!-- Dakar label -->
+                    <!-- Dakar -->
                     <text x="390" y="255"
                           fill="#4B3326"
-                          font-size="22"
+                          font-size="24"
                           font-weight="bold"
                           font-family="Arial, sans-serif">
                         Dakar
                     </text>
+
                     <text x="390" y="280"
                           fill="#79543B"
-                          font-size="15"
+                          font-size="16"
                           font-family="Arial, sans-serif">
                         Senegal
                     </text>
 
-                    <!-- Toulouse label -->
-                    <text x="575" y="80"
+                    <!-- Toulouse -->
+                    <text x="580" y="80"
                           fill="#4B3326"
-                          font-size="22"
+                          font-size="24"
                           font-weight="bold"
                           font-family="Arial, sans-serif">
                         Toulouse
                     </text>
-                    <text x="575" y="103"
+
+                    <text x="580" y="105"
                           fill="#79543B"
-                          font-size="15"
+                          font-size="16"
                           font-family="Arial, sans-serif">
                         France
                     </text>
 
-                    <!-- Plane symbol -->
+                    <!-- Plane -->
                     <text x="505" y="145"
-                          font-size="30"
+                          font-size="32"
                           fill="#79543B"
                           transform="rotate(-35 505 145)">
                         ✈
                     </text>
 
-                    <!-- Map caption -->
+                    <!-- Caption -->
                     <text x="500" y="430"
                           text-anchor="middle"
                           fill="#79543B"
                           font-size="16"
                           letter-spacing="3"
                           font-family="Arial, sans-serif">
-                        SENEGAL  —  FRANCE
+                        SENEGAL — FRANCE
                     </text>
 
                 </svg>
