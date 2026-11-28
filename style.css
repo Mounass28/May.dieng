@@ -376,7 +376,7 @@ footer {
     .pitch-section {
         padding: 50px 7%;
     }
-   
+   }
 /* CAREER PAGE */
 
 .career-page,
@@ -510,6 +510,137 @@ footer {
 
     .mobility-content {
         grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   CAREER PAGE - PROFESSIONAL DOCUMENTS
+===================================== */
+
+.career-main-heading {
+    margin-bottom: 65px;
+}
+
+.career-main-heading h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 5vw, 52px);
+    line-height: 1.2;
+    color: var(--dark-brown);
+    margin: 15px 0;
+}
+
+.career-main-heading p {
+    max-width: 650px;
+    color: var(--muted);
+}
+
+.career-document-section {
+    margin-bottom: 75px;
+}
+
+.career-section-heading {
+    margin-bottom: 30px;
+}
+
+.career-section-heading > span {
+    color: var(--brown);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.career-section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    color: var(--dark-brown);
+    margin: 10px 0;
+}
+
+.career-section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.career-document-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.career-document {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--brown);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: 205px;
+    transition: 0.3s;
+}
+
+.career-document:hover {
+    transform: translateY(-5px);
+    box-shadow: 7px 7px 0 var(--beige);
+}
+
+.pdf-label {
+    color: var(--brown);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.career-document h3 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    color: var(--dark-brown);
+    margin: 18px 0 5px;
+}
+
+.career-document p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.career-document a {
+    color: var(--brown);
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: auto;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 5px;
+    width: fit-content;
+}
+
+.career-document a:hover {
+    color: var(--dark-brown);
+}
+
+.myjob-section {
+    padding-top: 45px;
+    border-top: 1px solid var(--border);
+}
+
+/* CAREER RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+    .career-document-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .career-document-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .career-main-heading {
+        margin-bottom: 45px;
+    }
+
+    .career-section-heading h2 {
+        font-size: 25px;
     }
 }
 
