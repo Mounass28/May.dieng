@@ -5,100 +5,260 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Mobility | Maimouna Dieng</title>
     <link rel="stylesheet" href="style.css">
 
     <style>
-        .journey-page {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 65px 25px 80px;
+        /* MOBILITY PAGE */
+        .mobility-content {
+            max-width: 1180px;
+            margin: auto;
+            padding: 65px 35px 75px;
+            color: #4B3326;
         }
 
-        .journey-heading {
-            text-align: center;
+        /* INTRODUCTION */
+        .mobility-intro {
             margin-bottom: 35px;
         }
 
-        .journey-eyebrow {
+        .mobility-tag {
+            display: inline-block;
+            background: #E9DDCE;
             color: #79543B;
+            padding: 9px 22px;
+            border-radius: 30px;
             letter-spacing: 4px;
-            font-size: 13px;
-            font-weight: 600;
+            font-size: 12px;
+            font-weight: bold;
         }
 
-        .journey-heading h1 {
+        .mobility-intro h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(40px, 6vw, 72px);
+            line-height: 1.05;
             color: #4B3326;
-            font-size: clamp(30px, 5vw, 46px);
-            margin: 15px 0;
+            margin: 22px 0 15px;
         }
 
-        .journey-title-line {
-            width: 65px;
-            height: 3px;
+        .mobility-line {
+            width: 125px;
+            height: 5px;
             background: #79543B;
-            margin: 20px auto;
+            border-radius: 10px;
+            margin: 22px 0;
         }
 
-        .journey-heading p {
+        .mobility-subtitle {
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: clamp(18px, 2.5vw, 27px);
             color: #79543B;
-            font-size: 17px;
         }
 
-        .journey-description {
-            max-width: 850px;
-            margin: 40px auto 35px;
+        /* EXPLANATORY TEXT */
+        .mobility-description {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            max-width: 900px;
+            margin: 35px 0 30px;
             padding: 25px 30px;
-            background: #F7F3ED;
-            border-left: 4px solid #79543B;
-            border-radius: 5px;
+            background: rgba(247, 243, 237, 0.95);
+            border-left: 6px solid #79543B;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(75, 51, 38, 0.07);
         }
 
-        .journey-description p {
-            color: #4B3326;
-            font-size: 16px;
-            line-height: 1.9;
+        .mobility-globe {
+            flex-shrink: 0;
+            width: 65px;
+            height: 65px;
+            border: 2px solid #79543B;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .mobility-description p {
+            font-family: Georgia, serif;
+            font-size: 17px;
+            line-height: 1.65;
             margin: 0;
         }
 
-        .journey-map-frame {
-            width: 100%;
-            max-width: 1000px;
-            margin: 35px auto;
-            padding: 12px;
-            background: #F7F3ED;
-            border: 1px solid #E9DDCE;
-            border-radius: 18px;
-            box-shadow: 0 8px 25px rgba(75, 51, 38, 0.08);
+        /* WORLD MAP */
+        .mobility-map-section {
+            margin: 28px 0 55px;
         }
 
-        .journey-map {
+        .mobility-map {
+            position: relative;
             width: 100%;
+            aspect-ratio: 1.97 / 1;
             overflow: hidden;
-            border-radius: 12px;
+            border: 2px solid #D9B99C;
+            border-radius: 20px;
+            background: #F7F0E7;
+            box-shadow: 0 10px 30px rgba(75, 51, 38, 0.08);
         }
 
-        .journey-map svg {
-            display: block;
+        .mobility-map img {
+            position: absolute;
+            inset: 0;
             width: 100%;
-            height: auto;
+            height: 100%;
+            object-fit: contain;
+            padding: 12px;
+            filter: sepia(0.45) saturate(0.55);
+            opacity: 0.75;
         }
 
-        @media (max-width: 600px) {
-            .journey-page {
-                padding: 40px 15px 55px;
+        .mobility-map svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .route-line {
+            fill: none;
+            stroke: #79543B;
+            stroke-width: 4;
+            stroke-dasharray: 9 10;
+            stroke-linecap: round;
+        }
+
+        .route-pin {
+            fill: #8B4513;
+            stroke: #FFF8F0;
+            stroke-width: 3;
+        }
+
+        .route-label {
+            fill: #4B3326;
+            font-family: Georgia, serif;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        .route-country {
+            fill: #79543B;
+            font-family: Georgia, serif;
+            font-size: 17px;
+            font-style: italic;
+        }
+
+        .route-plane {
+            fill: #79543B;
+            font-size: 37px;
+        }
+
+        /* THREE HIGHLIGHTS */
+        .mobility-highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            text-align: center;
+            margin: 50px 0 30px;
+        }
+
+        .mobility-highlight {
+            padding: 25px 18px;
+            border-right: 1px solid #D9B99C;
+        }
+
+        .mobility-highlight:last-child {
+            border-right: none;
+        }
+
+        .highlight-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: #E9DDCE;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .mobility-highlight h3 {
+            font-family: Georgia, serif;
+            font-size: 21px;
+            margin: 10px 0;
+            color: #4B3326;
+        }
+
+        .mobility-highlight p {
+            color: #79543B;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* FOOTER */
+        .mobility-footer {
+            background: #79543B;
+            color: #FFF8F0;
+            text-align: center;
+            padding: 28px 15px;
+            font-family: Georgia, serif;
+        }
+
+        .mobility-footer p {
+            margin: 0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            .mobility-content {
+                padding: 45px 18px;
             }
 
-            .journey-description {
-                padding: 20px;
+            .mobility-description {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 22px;
             }
 
-            .journey-description p {
-                font-size: 14px;
+            .mobility-description p {
+                font-size: 15px;
             }
 
-            .journey-map-frame {
-                padding: 5px;
+            .mobility-map {
+                aspect-ratio: 1.25 / 1;
+            }
+
+            .mobility-map img {
+                object-fit: cover;
+            }
+
+            .route-label {
+                font-size: 25px;
+            }
+
+            .route-country {
+                font-size: 19px;
+            }
+
+            .mobility-highlights {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .mobility-highlight {
+                border-right: none;
+                border-bottom: 1px solid #D9B99C;
+            }
+
+            .mobility-highlight:last-child {
+                border-bottom: none;
             }
         }
     </style>
@@ -106,8 +266,10 @@
 
 <body>
 
+    <!-- NAVIGATION -->
     <nav class="navbar">
         <div class="logo">MD.</div>
+
         <ul class="nav-links">
             <li><a href="index.html">Welcome</a></li>
             <li><a href="projects.html">Projects</a></li>
@@ -119,150 +281,153 @@
         </ul>
     </nav>
 
-    <main class="journey-page">
+    <main class="mobility-content">
 
-        <header class="journey-heading">
-            <span class="journey-eyebrow">MOBILITY</span>
-            <h1>My International Journey</h1>
-            <div class="journey-title-line"></div>
-            <p>From Dakar to Toulouse — a journey of learning and discovery.</p>
-        </header>
+        <!-- INTRODUCTION -->
+        <section class="mobility-intro">
+
+            <span class="mobility-tag">M O B I L I T Y</span>
+
+            <h1>My International<br>Journey</h1>
+
+            <div class="mobility-line"></div>
+
+            <p class="mobility-subtitle">
+                From Dakar to Toulouse — a journey of learning and discovery.
+            </p>
+
+        </section>
 
         <!-- EXPLANATORY TEXT -->
-        <section class="journey-description">
+        <section class="mobility-description">
+
+            <div class="mobility-globe">🌍</div>
+
             <p>
                 As an international student, moving from Dakar to Toulouse
                 has been an important step in my personal and academic journey.
                 This experience has helped me adapt to a new environment,
                 discover another culture and develop greater independence.
             </p>
+
         </section>
 
         <!-- MAP -->
-        <section class="journey-map-frame">
-            <div class="journey-map">
+        <section class="mobility-map-section">
 
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 1000 480"
-                    width="100%"
-                    height="auto"
-                    preserveAspectRatio="xMidYMid meet"
-                    role="img"
-                    aria-label="Illustrated route from Dakar, Senegal to Toulouse, France">
+            <div class="mobility-map">
 
-                    <defs>
-                        <pattern id="mapDots" width="22" height="22"
-                                 patternUnits="userSpaceOnUse">
-                            <circle cx="2" cy="2" r="1.2"
-                                    fill="#79543B" opacity="0.13"/>
-                        </pattern>
-                    </defs>
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Blank_world_map_Robinson_projection.svg"
+                    alt="World map showing continents"
+                    loading="eager">
 
-                    <rect width="1000" height="480" rx="22"
-                          fill="#F7F3ED"/>
+                <svg viewBox="0 0 1000 508"
+                     preserveAspectRatio="none"
+                     role="img"
+                     aria-label="Travel route from Dakar in Senegal to Toulouse in France">
 
-                    <rect width="1000" height="480" rx="22"
-                          fill="url(#mapDots)"/>
-
-                    <!-- World map illustration -->
-                    <g fill="#D9C8B5" opacity="0.85">
-
-                        <path d="M470 115 L530 105 570 125 590 165
-                        575 205 560 245 535 290 510 350
-                        485 330 465 285 445 240 430 195 440 150 Z"/>
-
-                        <path d="M455 65 L500 50 545 65 565 90
-                        550 115 520 125 490 110 465 125 440 105 Z"/>
-
-                        <path d="M260 180 L300 190 320 225 310 270
-                        295 320 275 365 255 335 245 285 250 235 Z"/>
-
-                        <path d="M100 75 L160 55 215 75 235 110
-                        210 145 175 155 140 130 105 125 80 100 Z"/>
-
-                        <path d="M575 65 L660 45 750 65 805 100
-                        780 140 720 150 670 125 610 130 565 105 Z"/>
-
-                        <path d="M745 285 L800 275 835 300
-                        815 335 765 345 735 320 Z"/>
-
-                    </g>
-
-                    <!-- Route -->
-                    <path d="M475 225 C470 155 490 105 555 92"
-                          fill="none"
-                          stroke="#79543B"
-                          stroke-width="4"
-                          stroke-dasharray="10 10"
-                          stroke-linecap="round"/>
+                    <!-- Flight route -->
+                    <path class="route-line"
+                          d="M455 305 C445 250 475 210 515 185"/>
 
                     <!-- Dakar marker -->
-                    <circle cx="475" cy="225" r="15" fill="#79543B"/>
-                    <circle cx="475" cy="225" r="7" fill="#FFFFFF"/>
+                    <circle class="route-pin"
+                            cx="455" cy="305" r="11"/>
+
+                    <circle cx="455" cy="305" r="4"
+                            fill="#FFF8F0"/>
 
                     <!-- Toulouse marker -->
-                    <circle cx="555" cy="92" r="15" fill="#79543B"/>
-                    <circle cx="555" cy="92" r="7" fill="#FFFFFF"/>
+                    <circle class="route-pin"
+                            cx="515" cy="185" r="11"/>
 
-                    <!-- Dakar -->
-                    <text x="390" y="255"
-                          fill="#4B3326"
-                          font-size="24"
-                          font-weight="bold"
-                          font-family="Arial, sans-serif">
+                    <circle cx="515" cy="185" r="4"
+                            fill="#FFF8F0"/>
+
+                    <!-- Dakar label -->
+                    <text class="route-label"
+                          x="475" y="337">
                         Dakar
                     </text>
 
-                    <text x="390" y="280"
-                          fill="#79543B"
-                          font-size="16"
-                          font-family="Arial, sans-serif">
+                    <text class="route-country"
+                          x="475" y="360">
                         Senegal
                     </text>
 
-                    <!-- Toulouse -->
-                    <text x="580" y="80"
-                          fill="#4B3326"
-                          font-size="24"
-                          font-weight="bold"
-                          font-family="Arial, sans-serif">
+                    <!-- Toulouse label -->
+                    <text class="route-label"
+                          x="535" y="177">
                         Toulouse
                     </text>
 
-                    <text x="580" y="105"
-                          fill="#79543B"
-                          font-size="16"
-                          font-family="Arial, sans-serif">
+                    <text class="route-country"
+                          x="535" y="199">
                         France
                     </text>
 
-                    <!-- Plane -->
-                    <text x="505" y="145"
-                          font-size="32"
-                          fill="#79543B"
-                          transform="rotate(-35 505 145)">
+                    <!-- Airplane -->
+                    <text class="route-plane"
+                          x="465" y="240"
+                          transform="rotate(-35 465 240)">
                         ✈
-                    </text>
-
-                    <!-- Caption -->
-                    <text x="500" y="430"
-                          text-anchor="middle"
-                          fill="#79543B"
-                          font-size="16"
-                          letter-spacing="3"
-                          font-family="Arial, sans-serif">
-                        SENEGAL — FRANCE
                     </text>
 
                 </svg>
 
             </div>
+
+        </section>
+
+        <!-- MOBILITY HIGHLIGHTS -->
+        <section class="mobility-highlights">
+
+            <article class="mobility-highlight">
+
+                <div class="highlight-icon">🎓</div>
+
+                <h3>Study Abroad</h3>
+
+                <p>
+                    Continuing my academic journey
+                    and growing through education in France.
+                </p>
+
+            </article>
+
+            <article class="mobility-highlight">
+
+                <div class="highlight-icon">✈</div>
+
+                <h3>Discover New Cultures</h3>
+
+                <p>
+                    Embracing new horizons,
+                    perspectives and experiences.
+                </p>
+
+            </article>
+
+            <article class="mobility-highlight">
+
+                <div class="highlight-icon">✦</div>
+
+                <h3>Build Independence</h3>
+
+                <p>
+                    Becoming more independent,
+                    adaptable and confident.
+                </p>
+
+            </article>
+
         </section>
 
     </main>
 
-    <footer class="footer">
+    <!-- FOOTER -->
+    <footer class="mobility-footer">
         <p>© 2026 Maimouna Dieng — Engineering Portfolio</p>
     </footer>
 
