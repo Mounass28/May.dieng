@@ -758,8 +758,11 @@ footer {
 }
 
 .map-land {
-    fill: #CDB69C;
-    opacity: 0.48;
+    fill: #B18A68;
+    opacity: 0.85;
+    stroke: #79543B;
+    stroke-width: 2;
+    stroke-linejoin: round;
 }
 
 .flight-route {
