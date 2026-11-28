@@ -692,6 +692,187 @@ footer {
     }
 }
 
+/* =====================================
+   MOBILITY - INTERNATIONAL JOURNEY
+===================================== */
+
+.journey-page {
+    max-width: 1400px;
+    margin: auto;
+    padding: 65px 6% 75px;
+}
+
+.journey-heading {
+    margin-bottom: 35px;
+}
+
+.journey-eyebrow {
+    color: var(--brown);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.journey-heading h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 5vw, 58px);
+    color: var(--dark-brown);
+    margin: 12px 0;
+}
+
+.journey-title-line {
+    width: 90px;
+    height: 5px;
+    background: var(--brown);
+    margin: 18px 0;
+}
+
+.journey-heading p {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--text);
+}
+
+/* MAP FRAME */
+
+.journey-map-frame {
+    padding: 12px;
+    border: 2px solid #B18A68;
+    border-radius: 13px;
+    background: #F1E5D6;
+    overflow: hidden;
+}
+
+.journey-map {
+    width: 100%;
+    background:
+        radial-gradient(ellipse at 50% 50%, #F8EFE4, #EAD9C5);
+    border-radius: 7px;
+}
+
+.journey-map svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.map-land {
+    fill: #CDB69C;
+    opacity: 0.48;
+}
+
+.flight-route {
+    stroke: var(--brown);
+}
+
+.map-pin {
+    fill: var(--brown);
+    stroke: #F7F3ED;
+    stroke-width: 4;
+}
+
+.map-pin-center {
+    fill: var(--light-beige);
+}
+
+.map-plane {
+    fill: var(--dark-brown);
+    font-size: 37px;
+}
+
+.map-city {
+    fill: var(--dark-brown);
+    font-family: Georgia, serif;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.map-country {
+    fill: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+}
+
+.map-compass circle {
+    fill: none;
+    stroke: var(--brown);
+    stroke-width: 2;
+}
+
+.map-compass path {
+    fill: var(--brown);
+}
+
+.map-compass text {
+    fill: var(--brown);
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* DESCRIPTION */
+
+.journey-description {
+    max-width: 950px;
+    margin: 35px auto 0;
+    text-align: center;
+}
+
+.journey-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    color: var(--brown);
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.journey-divider::before,
+.journey-divider::after {
+    content: "";
+    height: 1px;
+    background: var(--brown);
+    flex: 1;
+}
+
+.journey-description p {
+    font-family: Georgia, serif;
+    font-size: clamp(17px, 2vw, 23px);
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--dark-brown);
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+    .journey-page {
+        padding: 45px 6%;
+    }
+
+    .journey-heading p {
+        font-size: 17px;
+    }
+
+    .journey-map-frame {
+        padding: 5px;
+    }
+
+    .map-city {
+        font-size: 30px;
+    }
+
+    .map-country {
+        font-size: 20px;
+    }
+
+    .journey-description {
+        margin-top: 25px;
+    }
+}
+
 
 
   
