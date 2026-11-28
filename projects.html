@@ -1,89 +1,253 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Projects | Maimouna Dieng</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<header>
-    <nav>
-        <a href="index.html">Welcome</a>
-        <a href="projects.html" class="active">Projects</a>
-        <a href="career.html">Career</a>
-        <a href="mobility.html">Mobility</a>
-        <a href="passions.html">Passions</a>
-        <a href="civic-engagement.html">Civic Engagement</a>
-        <a href="contact.html">Contact</a>
-    </nav>
-</header>
+    <!-- NAVIGATION -->
 
-<main>
+    <header class="navbar">
 
-    <section class="page-header">
-        <p class="eyebrow">MY WORK</p>
-        <h1>My <span>Projects.</span></h1>
-        <h3>Turning ideas into practical solutions</h3>
-        <p>
-            Discover my academic and technical projects in electronics,
-            embedded systems and industrial computing.
-        </p>
-    </section>
+        <a href="index.html" class="logo">
+            MAIMOUNA DIENG
+        </a>
 
-    <section class="project-section">
+        <nav>
+            <ul class="nav-links">
 
-        <div class="project-card">
+                <li><a href="index.html">Welcome</a></li>
+                <li><a href="projet.html" class="active">Projects</a></li>
+                <li><a href="carrière.html">Career</a></li>
+                <li><a href="mobilité.html">Mobility</a></li>
+                <li><a href="passions.html">Passions</a></li>
+                <li><a href="engagement.html">Engagement</a></li>
 
-            <div class="project-image">
-                <img
-                    src="images/projects/projet bts.jpeg"
-                    alt="Smart lighting and intrusion detection system">
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <main class="work-page">
+
+        <!-- PAGE INTRODUCTION -->
+
+        <section class="work-heading">
+
+            <div class="eyebrow">
+                MY WORK & EXPERIENCE
             </div>
 
-            <div class="project-content">
+            <h1>Projects & Experience</h1>
 
-                <p class="eyebrow">EMBEDDED SYSTEMS · IoT</p>
+            <p>
+                Exploring engineering through academic
+                projects and professional experience.
+            </p>
 
-                <h2>Smart Lighting & Intrusion Detection System</h2>
+        </section>
+
+
+        <!-- BTS PROJECT -->
+
+        <section class="work-item">
+
+            <div class="work-image">
+
+                <img
+                    src="images/projet%20BTS%20.jpeg"
+                    alt="Intelligent lighting and security system">
+
+            </div>
+
+
+            <div class="work-description">
+
+                <span class="work-category">
+                    ACADEMIC PROJECT · CFPT SÉNÉGAL-JAPON
+                </span>
+
+                <h2>
+                    Intelligent Lighting
+                    & Security System
+                </h2>
 
                 <p>
-                    Design of an intelligent lighting and security system
-                    based on an ESP32 microcontroller. The system automatically
-                    controls lighting according to ambient brightness and
-                    human presence, while detecting potential intrusions
-                    outside predefined operating hours.
+                    Developed as part of my BTS in
+                    Industrial Computing and Networks,
+                    this project focused on designing
+                    an intelligent lighting system with
+                    an integrated intrusion detection
+                    function.
                 </p>
 
-                <h4>Key Features</h4>
+                <h3>Project Objectives</h3>
 
-                <ul>
-                    <li>Automatic lighting control based on light and presence.</li>
-                    <li>Intrusion detection outside scheduled operating hours.</li>
-                    <li>Audible alarm and remote notification.</li>
-                    <li>Real-time monitoring through the Blynk application.</li>
-                </ul>
-
-                <h4>Technologies & Components</h4>
-
-                <p class="project-tags">
-                    ESP32 · Arduino · Blynk · LDR · HC-SR04 ·
-                    DS3231 · Relay · Buzzer · Proteus
+                <p>
+                    The aim was to automate lighting
+                    according to ambient brightness
+                    and human presence, while providing
+                    a security alert when unexpected
+                    presence was detected outside
+                    predefined operating hours.
                 </p>
+
+                <h3>System Design & Operation</h3>
+
+                <p>
+                    An ESP32 microcontroller processes
+                    data from an LDR light sensor and
+                    an HC-SR04 ultrasonic sensor.
+
+                    A relay controls the lighting,
+                    while a buzzer provides an audible
+                    alert in the event of detected
+                    intrusion.
+                </p>
+
+                <p>
+                    A DS3231 real-time clock manages
+                    the operating schedule. The Blynk
+                    application enables remote monitoring
+                    and notifications.
+                </p>
+
+                <h3>Tools & Technologies</h3>
+
+                <div class="work-tags">
+
+                    <span>ESP32</span>
+                    <span>Arduino</span>
+                    <span>IoT</span>
+                    <span>Blynk</span>
+                    <span>HC-SR04</span>
+                    <span>DS3231</span>
+                    <span>Proteus</span>
+
+                </div>
 
             </div>
-        </div>
 
-    </section>
+        </section>
 
-</main>
 
-<footer>
-    <p>© 2026 Maimouna Dieng · All rights reserved.</p>
-</footer>
+        <!-- METRO LINE C -->
+
+        <section class="work-item reverse">
+
+            <div class="work-image">
+
+                <img
+                    src="images/metro-line-c.jpg"
+                    alt="Toulouse Metro Line C">
+
+            </div>
+
+
+            <div class="work-description">
+
+                <span class="work-category">
+                    PROFESSIONAL EXPERIENCE · EQUANS
+                </span>
+
+                <h2>
+                    Toulouse Metro Line C
+                </h2>
+
+                <p>
+                    My current professional experience
+                    at Equans takes place in the context
+                    of Toulouse Metro Line C, a major
+                    urban railway infrastructure project.
+                </p>
+
+                <h3>Project Overview</h3>
+
+                <p>
+                    The construction of a new metro line
+                    involves the integration of complex
+                    electrical infrastructure and
+                    technical installations designed
+                    to ensure reliable railway operation.
+                </p>
+
+                <h3>Electrical Infrastructure</h3>
+
+                <p>
+                    This professional environment allows
+                    me to discover several aspects of
+                    railway electrical engineering,
+                    including:
+                </p>
+
+                <ul>
+
+                    <li>
+                        Electrical cable routing and
+                        cable tray installations.
+                    </li>
+
+                    <li>
+                        Technical pathways and
+                        under-platform installations.
+                    </li>
+
+                    <li>
+                        Waterproofing interfaces and
+                        cable penetrations.
+                    </li>
+
+                    <li>
+                        Delivery and rectifier substations.
+                    </li>
+
+                    <li>
+                        Railway traction power supply.
+                    </li>
+
+                </ul>
+
+                <h3>Professional Development</h3>
+
+                <p>
+                    This experience helps me understand
+                    how electrical engineering principles
+                    are applied to large-scale
+                    infrastructure projects and how
+                    different technical systems work
+                    together.
+                </p>
+
+                <div class="work-tags">
+
+                    <span>Equans</span>
+                    <span>Electrical Engineering</span>
+                    <span>Railway Systems</span>
+                    <span>Power Distribution</span>
+                    <span>Traction Systems</span>
+                    <span>Infrastructure</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        © 2026 Maimouna Dieng | Engineering Portfolio
+    </footer>
 
 </body>
 </html>
