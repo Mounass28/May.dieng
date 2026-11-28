@@ -377,4 +377,140 @@ footer {
         padding: 50px 7%;
     }
    
+/* CAREER PAGE */
+
+.career-page,
+.mobility-page {
+    max-width: 1100px;
+    margin: auto;
+    padding: 70px 8%;
+}
+
+.career-heading,
+.mobility-heading {
+    margin-bottom: 65px;
+}
+
+.career-heading > span,
+.mobility-heading > span,
+.career-experience > span {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #96785f;
+    font-weight: bold;
+}
+
+.career-heading h1,
+.mobility-heading h1 {
+    font-size: 42px;
+    margin: 15px 0;
+    color: #29231f;
+}
+
+.career-heading p,
+.mobility-heading p {
+    max-width: 650px;
+    line-height: 1.8;
+    color: #71665e;
+}
+
+.career-timeline {
+    border-left: 2px solid #c8b49f;
+    padding-left: 30px;
+}
+
+.career-entry {
+    position: relative;
+    margin-bottom: 45px;
+}
+
+.career-entry::before {
+    content: "";
+    position: absolute;
+    left: -38px;
+    top: 5px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #96785f;
+}
+
+.career-date {
+    color: #96785f;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.career-entry h2,
+.career-experience h2,
+.mobility-block h2 {
+    font-size: 22px;
+    color: #29231f;
+    margin: 10px 0;
+}
+
+.career-entry h3 {
+    font-size: 15px;
+    color: #96785f;
+    font-weight: normal;
+}
+
+.career-entry p,
+.career-experience p,
+.mobility-block p {
+    line-height: 1.8;
+    color: #71665e;
+}
+
+.career-experience {
+    margin-top: 65px;
+    padding: 35px;
+    background: #f3eee8;
+    border-radius: 8px;
+}
+
+
+/* MOBILITY PAGE */
+
+.mobility-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+}
+
+.mobility-block {
+    padding: 25px;
+    background: #f5f1ec;
+    border-radius: 8px;
+}
+
+.mobility-highlight {
+    margin-top: 60px;
+    padding: 45px 20px;
+    text-align: center;
+    background: #e9dfd4;
+    border-radius: 8px;
+}
+
+.mobility-highlight h2 {
+    color: #29231f;
+}
+
+.mobility-highlight p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #96785f;
+}
+
+@media (max-width: 700px) {
+    .career-heading h1,
+    .mobility-heading h1 {
+        font-size: 30px;
+    }
+
+    .mobility-content {
+        grid-template-columns: 1fr;
+    }
+}
+
 }
