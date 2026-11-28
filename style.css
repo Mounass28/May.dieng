@@ -877,6 +877,306 @@ footer {
 }
 
 
+/* =====================================
+   PASSIONS PAGE
+===================================== */
+
+.passions-page,
+.engagement-page {
+    max-width: 1300px;
+    margin: auto;
+    padding: 75px 8%;
+}
+
+.passions-heading,
+.engagement-heading {
+    margin-bottom: 55px;
+}
+
+.passions-eyebrow,
+.engagement-eyebrow {
+    color: var(--brown);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.passions-heading h1,
+.engagement-heading h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 5vw, 58px);
+    color: var(--dark-brown);
+    margin: 15px 0;
+}
+
+.passions-line,
+.engagement-line {
+    width: 65px;
+    height: 4px;
+    background: var(--brown);
+    margin: 20px 0;
+}
+
+.passions-heading p,
+.engagement-heading p {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* PASSION CARDS */
+
+.passions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.passion-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    transition: 0.3s ease;
+}
+
+.passion-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 8px 8px 0 var(--beige);
+}
+
+.passion-visual {
+    height: 245px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.passion-visual > span {
+    position: absolute;
+    top: 17px;
+    left: 20px;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    color: var(--dark-brown);
+}
+
+.fashion-visual {
+    background: linear-gradient(135deg, #E9DDCE, #C9AA91);
+}
+
+.cooking-visual {
+    background: linear-gradient(135deg, #E9D5BD, #B88B65);
+}
+
+.reading-visual {
+    background: linear-gradient(135deg, #D9CBB9, #A68B73);
+}
+
+.passion-symbol {
+    font-family: Georgia, serif;
+    font-size: 105px;
+    color: rgba(75, 51, 38, 0.75);
+}
+
+.passion-visual small {
+    position: absolute;
+    bottom: 18px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--dark-brown);
+    font-weight: bold;
+}
+
+.passion-content {
+    padding: 27px;
+}
+
+.passion-category {
+    color: var(--brown);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.passion-content h2 {
+    font-family: Georgia, serif;
+    color: var(--dark-brown);
+    font-size: 25px;
+    margin: 10px 0;
+}
+
+.passion-content p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.passions-quote {
+    margin-top: 65px;
+    padding: 35px;
+    background: var(--beige);
+    text-align: center;
+}
+
+.passions-quote p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--dark-brown);
+}
+
+/* =====================================
+   CIVIC ENGAGEMENT PAGE
+===================================== */
+
+.engagement-section {
+    display: grid;
+    grid-template-columns: 75px 1fr;
+    gap: 30px;
+    padding: 35px 0 55px;
+    border-bottom: 1px solid var(--border);
+}
+
+.engagement-number {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    color: #B79A7D;
+}
+
+.engagement-details {
+    max-width: 850px;
+}
+
+.engagement-label {
+    color: var(--brown);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.engagement-details h2 {
+    font-family: Georgia, serif;
+    color: var(--dark-brown);
+    font-size: clamp(25px, 3vw, 34px);
+    margin: 12px 0;
+}
+
+.engagement-details h3 {
+    color: var(--brown);
+    font-size: 15px;
+    margin-bottom: 17px;
+}
+
+.engagement-details p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.engagement-logo {
+    margin-top: 28px;
+}
+
+.logo-placeholder {
+    width: 220px;
+    min-height: 135px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--beige);
+    border: 1px dashed var(--brown);
+    text-align: center;
+}
+
+.logo-placeholder span {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--dark-brown);
+}
+
+.logo-placeholder small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.inp-placeholder {
+    background: #F1E8DE;
+}
+
+.upcoming-section {
+    margin-top: 20px;
+}
+
+.event-date {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-top: 30px;
+    padding: 17px 22px;
+    width: fit-content;
+    background: var(--beige);
+    border-left: 4px solid var(--brown);
+}
+
+.event-day {
+    font-family: Georgia, serif;
+    font-size: 35px;
+    color: var(--dark-brown);
+}
+
+.event-date strong,
+.event-date span {
+    display: block;
+}
+
+.event-date strong {
+    color: var(--dark-brown);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.event-date span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .passions-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .passions-page,
+    .engagement-page {
+        padding: 45px 6%;
+    }
+
+    .passions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .engagement-section {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .engagement-number {
+        font-size: 28px;
+    }
+
+    .passions-quote p {
+        font-size: 18px;
+    }
+}
+
 
   
 
