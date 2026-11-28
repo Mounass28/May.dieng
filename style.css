@@ -137,4 +137,11 @@ footer {
   main {
     padding: 30px 20px;
   }
+  .profile-photo {
+    width: 220px;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    margin: 20px auto;
+}
 }
