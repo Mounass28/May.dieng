@@ -1320,7 +1320,7 @@ footer {
 
 .contact-closing span {
     color: var(--brown);
-    font-size: 10px;
+    font-size: 10px; 
     font-weight: bold;
     letter-spacing: 2px;
 }
