@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,87 +11,137 @@
 
 <body>
 
-<header class="navbar">
-    <a href="index.html" class="logo">MAIMOUNA DIENG</a>
-    <nav>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="logo">MAIMOUNA DIENG</div>
+
         <ul class="nav-links">
             <li><a href="index.html">Welcome</a></li>
             <li><a href="projects.html">Projects</a></li>
             <li><a href="career.html">Career</a></li>
-            <li><a href="mobility.html">Mobility</a></li>
+            <li><a href="mobility.html" class="active">Mobility</a></li>
             <li><a href="passions.html">Passions</a></li>
             <li><a href="civic-engament.html">Engagement</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
     </nav>
-</header>
 
-<main class="mobility-page">
+    <!-- MOBILITY PAGE -->
+    <main class="journey-page">
 
-    <section class="mobility-heading">
-        <span>BEYOND BORDERS</span>
-        <h1>My International Journey</h1>
-        <p>
-            Moving forward, discovering new environments
-            and building opportunities beyond borders.
-        </p>
-    </section>
+        <header class="journey-heading">
+            <span class="journey-eyebrow">MOBILITY</span>
+            <h1>My International Journey</h1>
+            <div class="journey-title-line"></div>
+            <p>From Dakar to Toulouse — a journey of learning and discovery.</p>
+        </header>
 
-    <section class="mobility-content">
+        <!-- MAP FRAME -->
+        <section class="journey-map-frame">
 
-        <div class="mobility-block">
-            <h2>From Senegal to France</h2>
+            <div class="journey-map">
+
+                <svg viewBox="0 0 1200 440"
+                     xmlns="http://www.w3.org/2000/svg"
+                     role="img"
+                     aria-label="Illustrated journey from Dakar, Senegal, to Toulouse, France">
+
+                    <!-- Decorative world map -->
+                    <g class="map-land">
+
+                        <path d="M75 100 L125 65 L195 72 L240 105 L225 145
+                        L185 165 L160 210 L125 225 L95 190 L65 155 Z"/>
+
+                        <path d="M210 235 L255 215 L300 240 L320 290
+                        L300 345 L280 395 L250 375 L235 320 Z"/>
+
+                        <path d="M470 90 L520 65 L575 80 L600 115
+                        L565 145 L530 135 L500 160 L470 135 Z"/>
+
+                        <path d="M520 175 L575 155 L635 170 L675 210
+                        L650 260 L620 320 L575 350 L540 300
+                        L515 245 Z"/>
+
+                        <path d="M620 95 L680 65 L760 75 L820 110
+                        L900 100 L965 130 L1035 115 L1100 155
+                        L1080 205 L1010 215 L970 190 L920 225
+                        L865 205 L815 235 L770 200 L715 220
+                        L670 175 Z"/>
+
+                        <path d="M875 260 L930 245 L980 275
+                        L965 315 L925 335 L890 305 Z"/>
+
+                    </g>
+
+                    <!-- Flight route -->
+                    <path class="flight-route"
+                        d="M365 300 C420 165, 555 105, 690 145"
+                        fill="none"
+                        stroke="#79543B"
+                        stroke-width="4"
+                        stroke-dasharray="12 12"
+                        stroke-linecap="round"/>
+
+                    <!-- Plane -->
+                    <text x="535" y="185"
+                        class="map-plane"
+                        text-anchor="middle">✈</text>
+
+                    <!-- Dakar marker -->
+                    <circle cx="365" cy="300" r="20" class="map-pin"/>
+                    <circle cx="365" cy="300" r="7" class="map-pin-center"/>
+
+                    <!-- Toulouse marker -->
+                    <circle cx="690" cy="145" r="20" class="map-pin"/>
+                    <circle cx="690" cy="145" r="7" class="map-pin-center"/>
+
+                    <!-- City labels -->
+                    <text x="365" y="350" class="map-city" text-anchor="middle">
+                        Dakar
+                    </text>
+                    <text x="365" y="374" class="map-country" text-anchor="middle">
+                        Senegal
+                    </text>
+
+                    <text x="690" y="105" class="map-city" text-anchor="middle">
+                        Toulouse
+                    </text>
+                    <text x="690" y="128" class="map-country" text-anchor="middle">
+                        France
+                    </text>
+
+                    <!-- Compass -->
+                    <g class="map-compass">
+                        <circle cx="1080" cy="90" r="35"/>
+                        <path d="M1080 48 L1089 90 L1080 132 L1071 90 Z"/>
+                        <text x="1080" y="42" text-anchor="middle">N</text>
+                    </g>
+
+                </svg>
+
+            </div>
+
+        </section>
+
+        <!-- DESCRIPTION -->
+        <section class="journey-description">
+            <div class="journey-divider">
+                <span>✧</span>
+            </div>
+
             <p>
-                My journey began in Senegal, where I built
-                my academic foundations in science and
-                industrial technology.
+                As an international student, moving from Dakar to Toulouse
+                has been an important step in my personal and academic journey.
+                This experience has helped me adapt to a new environment,
+                discover another culture and develop greater independence.
             </p>
-            <p>
-                I later moved to France to pursue further
-                studies in engineering and develop my
-                technical skills in a new academic and
-                professional environment.
-            </p>
-        </div>
+        </section>
 
-        <div class="mobility-block">
-            <h2>Adapting to a New Environment</h2>
-            <p>
-                Studying abroad has taught me to become
-                more independent, adaptable and open-minded.
-                It has also allowed me to discover different
-                ways of learning and working.
-            </p>
-        </div>
+    </main>
 
-        <div class="mobility-block">
-            <h2>Growing Through International Experience</h2>
-            <p>
-                This experience has strengthened my ability
-                to face new challenges, communicate across
-                cultures and work towards ambitious goals.
-            </p>
-            <p>
-                I see international mobility as an opportunity
-                for both personal growth and professional
-                development.
-            </p>
-        </div>
-
-    </section>
-
-    <section class="mobility-highlight">
-        <h2>One Journey, Many Opportunities</h2>
-        <p>
-            Senegal <span>→</span> France
-        </p>
-    </section>
-
-</main>
-
-<footer>
-    © 2026 Maimouna Dieng | Engineering Portfolio
-</footer>
+    <footer>
+        <p>© 2026 Maimouna Dieng — Engineering Portfolio</p>
+    </footer>
 
 </body>
 </html>
