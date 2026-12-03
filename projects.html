@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
+
         /* =====================================
            PROJECTS PAGE
         ===================================== */
@@ -22,7 +23,7 @@
         .projects-page {
             max-width: 1200px;
             margin: auto;
-            padding: 55px 6% 65px;
+            padding: 50px 6% 65px;
         }
 
         /* INTRODUCTION */
@@ -30,7 +31,7 @@
         .projects-header {
             text-align: center;
             max-width: 720px;
-            margin: 0 auto 45px;
+            margin: 0 auto 42px;
         }
 
         .projects-label {
@@ -38,7 +39,6 @@
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 2px;
-            text-transform: uppercase;
         }
 
         .projects-header h1 {
@@ -59,6 +59,7 @@
             height: 3px;
             background: #79543B;
             margin: 20px auto 0;
+            border-radius: 5px;
         }
 
         /* PROJECT GRID */
@@ -66,8 +67,8 @@
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 30px;
-            align-items: stretch;
+            gap: 28px;
+            align-items: start;
         }
 
         /* PROJECT CARD */
@@ -85,16 +86,16 @@
         }
 
         .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 28px rgba(75, 51, 38, 0.12);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(75, 51, 38, 0.11);
         }
 
-        /* PROJECT IMAGE */
+        /* IMAGE */
 
         .project-image {
             position: relative;
             width: 100%;
-            height: 245px;
+            height: 240px;
             overflow: hidden;
             background: #E9DDCE;
         }
@@ -113,8 +114,8 @@
 
         .project-number {
             position: absolute;
-            left: 16px;
-            top: 16px;
+            top: 15px;
+            left: 15px;
             background: #FFFFFF;
             color: #4B3326;
             padding: 8px 12px;
@@ -124,10 +125,10 @@
             letter-spacing: 1px;
         }
 
-        /* PROJECT CONTENT */
+        /* CONTENT */
 
         .project-content {
-            padding: 25px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             flex: 1;
@@ -138,29 +139,29 @@
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 1px;
-            margin-bottom: 12px;
+            margin-bottom: 11px;
         }
 
         .project-content h2 {
             color: #4B3326;
-            font-size: 23px;
+            font-size: 22px;
             line-height: 1.3;
-            margin: 0 0 13px;
+            margin: 0 0 12px;
         }
 
         .project-description {
             color: #66594F;
             font-size: 14px;
             line-height: 1.75;
-            margin: 0 0 20px;
+            margin: 0 0 18px;
         }
 
-        /* KEY POINTS */
+        /* PROJECT HIGHLIGHTS */
 
         .project-points {
-            margin: 0 0 20px;
-            padding: 0;
             list-style: none;
+            padding: 0;
+            margin: 0 0 20px;
         }
 
         .project-points li {
@@ -169,7 +170,7 @@
             font-size: 13px;
             line-height: 1.6;
             padding-left: 19px;
-            margin-bottom: 9px;
+            margin-bottom: 8px;
         }
 
         .project-points li::before {
@@ -183,7 +184,7 @@
             border-radius: 50%;
         }
 
-        /* TECHNOLOGIES */
+        /* TAGS */
 
         .technology-heading {
             color: #4B3326;
@@ -197,11 +198,10 @@
             display: flex;
             flex-wrap: wrap;
             gap: 7px;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
 
         .technology-tags span {
-            display: inline-block;
             background: #F3EAE0;
             color: #5B4030;
             border: 1px solid #E8D9C9;
@@ -224,32 +224,86 @@
             padding: 12px 16px;
             background: #79543B !important;
             color: #FFFFFF !important;
-            border: 1px solid #79543B;
+            border: 1px solid #79543B !important;
             border-radius: 5px;
-            text-decoration: none !important;
+            cursor: pointer;
+            font-family: inherit;
             font-size: 13px;
             font-weight: 700;
-            opacity: 1 !important;
+            text-align: left;
             visibility: visible !important;
-            position: relative;
-            z-index: 2;
+            opacity: 1 !important;
             transition: background 0.25s ease;
         }
 
         .project-button:hover {
             background: #4B3326 !important;
-            border-color: #4B3326;
-            color: #FFFFFF !important;
+            border-color: #4B3326 !important;
         }
 
-        .project-button span:last-child {
+        .project-button .arrow {
             font-size: 19px;
+            transition: transform 0.25s ease;
         }
 
-        /* BOTTOM TEXT */
+        /* EXPANDED DETAILS */
+
+        .project-details {
+            margin-top: 20px;
+            padding: 21px;
+            background: #F7F3ED;
+            border-left: 3px solid #79543B;
+            border-radius: 5px;
+            color: #66594F;
+            animation: showDetails 0.3s ease;
+        }
+
+        .project-details[hidden] {
+            display: none !important;
+        }
+
+        @keyframes showDetails {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .project-details h3 {
+            color: #4B3326;
+            font-size: 15px;
+            margin: 20px 0 8px;
+        }
+
+        .project-details h3:first-child {
+            margin-top: 0;
+        }
+
+        .project-details p {
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0 0 12px;
+        }
+
+        .project-details ul {
+            padding-left: 19px;
+            margin: 0 0 14px;
+        }
+
+        .project-details li {
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 5px;
+        }
+
+        /* BOTTOM SECTION */
 
         .projects-footer {
-            margin-top: 45px;
+            margin-top: 42px;
             text-align: center;
         }
 
@@ -264,16 +318,19 @@
         /* RESPONSIVE */
 
         @media (max-width: 850px) {
+
             .projects-grid {
                 grid-template-columns: 1fr;
                 max-width: 620px;
                 margin: auto;
             }
+
         }
 
         @media (max-width: 600px) {
+
             .projects-page {
-                padding: 38px 17px 45px;
+                padding: 35px 17px 45px;
             }
 
             .projects-header {
@@ -292,11 +349,14 @@
                 font-size: 21px;
             }
 
-            .projects-footer {
-                margin-top: 30px;
+            .project-details {
+                padding: 17px;
             }
+
         }
+
     </style>
+
 </head>
 
 <body>
@@ -311,6 +371,7 @@
 
         <nav>
             <ul class="nav-links">
+
                 <li><a href="index.html">Welcome</a></li>
                 <li><a href="projects.html" class="active">Projects</a></li>
                 <li><a href="career.html">Career</a></li>
@@ -318,6 +379,7 @@
                 <li><a href="passions.html">Passions</a></li>
                 <li><a href="civic-engament.html">Engagement</a></li>
                 <li><a href="contact.html">Contact</a></li>
+
             </ul>
         </nav>
 
@@ -330,7 +392,9 @@
 
         <section class="projects-header">
 
-            <span class="projects-label">My Work & Experience</span>
+            <span class="projects-label">
+                MY WORK & EXPERIENCE
+            </span>
 
             <h1>Projects & Experience</h1>
 
@@ -345,11 +409,13 @@
         </section>
 
 
-        <!-- PROJECT CARDS -->
+        <!-- PROJECTS -->
 
         <section class="projects-grid">
 
-            <!-- PROJECT 01 -->
+            <!-- =================================
+                 PROJECT 01 - BTS
+            ================================== -->
 
             <article class="project-card">
 
@@ -359,7 +425,9 @@
                         src="images/projects/pro.jpeg"
                         alt="Intelligent Lighting and Security System">
 
-                    <span class="project-number">PROJECT 01</span>
+                    <span class="project-number">
+                        PROJECT 01
+                    </span>
 
                 </div>
 
@@ -369,7 +437,9 @@
                         ACADEMIC PROJECT · CFPT SÉNÉGAL-JAPON
                     </span>
 
-                    <h2>Intelligent Lighting & Security System</h2>
+                    <h2>
+                        Intelligent Lighting & Security System
+                    </h2>
 
                     <p class="project-description">
                         Designed as part of my BTS in Industrial Computing
@@ -381,7 +451,7 @@
                     <ul class="project-points">
                         <li>Automatic lighting based on brightness and presence.</li>
                         <li>Scheduled operation and intrusion detection.</li>
-                        <li>Remote monitoring and notifications through Blynk.</li>
+                        <li>Remote monitoring through Blynk.</li>
                     </ul>
 
                     <div class="technology-heading">
@@ -398,17 +468,93 @@
                         <span>Proteus</span>
                     </div>
 
-                    <a href="lighting-project.html" class="project-button">
-                        <span>View project details</span>
-                        <span>↗</span>
-                    </a>
+                    <!-- VIEW MORE BTS -->
+
+                    <button
+                        type="button"
+                        class="project-button"
+                        onclick="toggleDetails('bts-details', this)"
+                        aria-expanded="false">
+
+                        <span>View more</span>
+                        <span class="arrow">↓</span>
+
+                    </button>
+
+
+                    <!-- BTS DETAILS -->
+
+                    <div class="project-details" id="bts-details" hidden>
+
+                        <h3>Project Overview</h3>
+
+                        <p>
+                            The aim of this project was to design an
+                            intelligent lighting and security system
+                            capable of adapting to environmental
+                            conditions while monitoring unexpected
+                            presence.
+                        </p>
+
+                        <h3>Project Objectives</h3>
+
+                        <ul>
+                            <li>Automate lighting according to ambient brightness and presence.</li>
+                            <li>Manage operating hours using a real-time clock.</li>
+                            <li>Detect unexpected presence outside working hours.</li>
+                            <li>Send notifications through the Blynk application.</li>
+                        </ul>
+
+                        <h3>System Architecture</h3>
+
+                        <p>
+                            The ESP32 acts as the main controller.
+                            It receives information from the LDR light
+                            sensor, the HC-SR04 ultrasonic sensor and
+                            the DS3231 real-time clock. Based on these
+                            inputs, it controls the relay and buzzer.
+                        </p>
+
+                        <h3>Operating Principle</h3>
+
+                        <p>
+                            During working hours (8:00 AM to 6:00 PM),
+                            the system uses brightness and detected
+                            presence to control the lamp automatically.
+                            Outside these hours, unexpected presence
+                            activates the buzzer and triggers a
+                            notification through Blynk.
+                        </p>
+
+                        <h3>Components Used</h3>
+
+                        <ul>
+                            <li>ESP32 microcontroller</li>
+                            <li>LDR light sensor</li>
+                            <li>HC-SR04 ultrasonic sensor</li>
+                            <li>DS3231 real-time clock</li>
+                            <li>Relay module</li>
+                            <li>Buzzer</li>
+                        </ul>
+
+                        <h3>Skills Developed</h3>
+
+                        <p>
+                            Embedded programming, electronic integration,
+                            sensor interfacing, automation, IoT,
+                            system testing and simulation with Proteus.
+                        </p>
+
+                    </div>
 
                 </div>
 
             </article>
 
 
-            <!-- PROJECT 02 -->
+            <!-- =================================
+                 PROJECT 02 - METRO LINE C
+            ================================== -->
 
             <article class="project-card">
 
@@ -418,7 +564,9 @@
                         src="images/projects/metroc.jpeg"
                         alt="Toulouse Metro Line C electrical infrastructure">
 
-                    <span class="project-number">PROJECT 02</span>
+                    <span class="project-number">
+                        PROJECT 02
+                    </span>
 
                 </div>
 
@@ -428,7 +576,9 @@
                         PROFESSIONAL EXPERIENCE · INEO EQUANS
                     </span>
 
-                    <h2>Toulouse Metro Line C</h2>
+                    <h2>
+                        Toulouse Metro Line C
+                    </h2>
 
                     <p class="project-description">
                         Through my apprenticeship at Ineo Equans Toulouse,
@@ -440,7 +590,7 @@
                     <ul class="project-points">
                         <li>Electrical cable routing and cable trays.</li>
                         <li>Technical pathways and under-platform installations.</li>
-                        <li>Substations and railway traction power supply.</li>
+                        <li>Electrical substations and traction power supply.</li>
                     </ul>
 
                     <div class="technology-heading">
@@ -456,10 +606,64 @@
                         <span>Infrastructure</span>
                     </div>
 
-                    <a href="metro-project.html" class="project-button">
-                        <span>View project details</span>
-                        <span>↗</span>
-                    </a>
+                    <!-- VIEW MORE METRO -->
+
+                    <button
+                        type="button"
+                        class="project-button"
+                        onclick="toggleDetails('metro-details', this)"
+                        aria-expanded="false">
+
+                        <span>View more</span>
+                        <span class="arrow">↓</span>
+
+                    </button>
+
+
+                    <!-- METRO DETAILS -->
+
+                    <div class="project-details" id="metro-details" hidden>
+
+                        <h3>Professional Context</h3>
+
+                        <p>
+                            As part of my apprenticeship at Ineo Equans
+                            Toulouse, I am gaining insight into the
+                            electrical systems and infrastructure
+                            involved in the construction of Toulouse
+                            Metro Line C.
+                        </p>
+
+                        <h3>Technical Environment</h3>
+
+                        <ul>
+                            <li>Electrical cable routing and cable tray installations.</li>
+                            <li>Technical pathways and under-platform installations.</li>
+                            <li>Waterproofing interfaces and cable penetrations.</li>
+                            <li>Delivery and rectifier substations.</li>
+                            <li>Railway traction power supply systems.</li>
+                        </ul>
+
+                        <h3>Engineering Topics</h3>
+
+                        <p>
+                            This experience helps me understand how
+                            electrical distribution, infrastructure
+                            installations and traction power systems
+                            contribute to the operation of an urban
+                            railway network.
+                        </p>
+
+                        <h3>Knowledge Developed</h3>
+
+                        <ul>
+                            <li>Understanding electrical infrastructure in railway projects.</li>
+                            <li>Discovering power distribution and traction systems.</li>
+                            <li>Learning about technical installations and their interfaces.</li>
+                            <li>Connecting engineering theory with professional practice.</li>
+                        </ul>
+
+                    </div>
 
                 </div>
 
@@ -488,6 +692,35 @@
     <footer>
         © 2026 Maimouna Dieng | Engineering Portfolio
     </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function toggleDetails(id, button) {
+
+            const details = document.getElementById(id);
+
+            if (!details) {
+                return;
+            }
+
+            const isOpening = details.hidden;
+
+            details.hidden = !isOpening;
+
+            button.querySelector("span:first-child").textContent =
+                isOpening ? "View less" : "View more";
+
+            button.querySelector(".arrow").textContent =
+                isOpening ? "↑" : "↓";
+
+            button.setAttribute("aria-expanded", isOpening);
+
+        }
+
+    </script>
 
 </body>
 </html>
