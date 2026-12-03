@@ -13,142 +13,118 @@
     <style>
 
         /* =====================================
-           PROJECTS PAGE
+           PROJECTS PAGE - MAIN DESIGN
         ===================================== */
 
         .work-page {
-            padding: 55px 8% 80px;
-            max-width: 1450px;
+            max-width: 1250px;
             margin: auto;
+            padding: 55px 6% 75px;
         }
 
-        /* PAGE INTRODUCTION */
+        /* INTRODUCTION */
 
         .work-heading {
-            text-align: center;
             max-width: 760px;
-            margin: 0 auto 65px;
+            margin: 0 auto 55px;
+            text-align: center;
+        }
+
+        .work-heading .eyebrow {
+            color: #79543B;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
         }
 
         .work-heading h1 {
-            font-size: clamp(32px, 4vw, 46px);
-            margin: 15px 0;
             color: #4B3326;
+            font-size: clamp(32px, 5vw, 46px);
+            margin: 15px 0;
         }
 
         .work-heading p {
-            font-size: 16px;
-            line-height: 1.8;
             color: #66594F;
+            font-size: 15px;
+            line-height: 1.8;
         }
 
         .heading-line {
-            width: 65px;
+            width: 55px;
             height: 3px;
             background: #79543B;
             margin: 22px auto 0;
             border-radius: 5px;
         }
 
-        /* PROJECT COUNTER */
+        /* PROJECT GRID */
 
-        .project-counter {
-            display: flex;
-            justify-content: center;
-            gap: 35px;
-            margin-bottom: 65px;
-            flex-wrap: wrap;
-        }
-
-        .counter-item {
-            text-align: center;
-            min-width: 130px;
-        }
-
-        .counter-item strong {
-            display: block;
-            font-size: 27px;
-            color: #79543B;
-        }
-
-        .counter-item span {
-            font-size: 12px;
-            color: #76695E;
-            text-transform: uppercase;
-            letter-spacing: 1px;
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px;
+            align-items: stretch;
         }
 
         /* PROJECT CARD */
 
         .work-item {
-            display: grid;
-            grid-template-columns: 0.95fr 1.25fr;
-            gap: 45px;
-            align-items: start;
             background: #FFFFFF;
             border: 1px solid #E8DED3;
-            border-radius: 14px;
-            padding: 30px;
-            margin-bottom: 45px;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
             box-shadow: 0 8px 25px rgba(75, 51, 38, 0.06);
             transition: transform 0.3s ease,
                         box-shadow 0.3s ease;
         }
 
         .work-item:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 14px 32px rgba(75, 51, 38, 0.10);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 35px rgba(75, 51, 38, 0.12);
         }
 
-        .work-item.reverse {
-            grid-template-columns: 1.25fr 0.95fr;
-        }
-
-        .work-item.reverse .work-image {
-            order: 2;
-        }
-
-        .work-item.reverse .work-description {
-            order: 1;
-        }
-
-        /* PROJECT IMAGE */
+        /* IMAGE */
 
         .work-image {
-            position: sticky;
-            top: 100px;
-        }
-
-        .work-image img {
-            width: 100%;
-            height: 390px;
-            object-fit: cover;
-            display: block;
-            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
             background: #E9DDCE;
         }
 
-        .image-caption {
-            text-align: center;
-            font-size: 12px;
-            color: #85766A;
-            margin-top: 12px;
-            font-style: italic;
+        .work-image img {
+            display: block;
+            width: 100%;
+            height: 255px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
         }
 
-        /* PROJECT DESCRIPTION */
+        .work-item:hover .work-image img {
+            transform: scale(1.04);
+        }
+
+        .project-number {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(33, 30, 27, 0.85);
+            color: white;
+            padding: 8px 13px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* DESCRIPTION */
 
         .work-description {
-            min-width: 0;
-        }
-
-        .project-topline {
+            padding: 25px;
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 18px;
+            flex-direction: column;
+            flex: 1;
         }
 
         .work-category {
@@ -156,150 +132,167 @@
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 1.2px;
-        }
-
-        .project-number {
-            color: #A58A73;
-            font-size: 13px;
-            font-weight: 700;
+            margin-bottom: 12px;
         }
 
         .work-description h2 {
-            font-size: clamp(25px, 3vw, 31px);
-            line-height: 1.25;
             color: #4B3326;
-            margin: 0 0 18px;
+            font-size: 23px;
+            line-height: 1.3;
+            margin: 0 0 14px;
         }
 
         .project-intro {
-            font-size: 15px;
-            line-height: 1.85;
-            color: #5F554D;
-            margin-bottom: 27px;
-        }
-
-        /* SECTION HEADINGS */
-
-        .detail-section {
-            margin-bottom: 25px;
-        }
-
-        .detail-section h3 {
-            font-size: 16px;
-            color: #79543B;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 9px;
-        }
-
-        .detail-section h3::before {
-            content: "";
-            display: inline-block;
-            width: 4px;
-            height: 17px;
-            background: #B18A6A;
-            border-radius: 4px;
-        }
-
-        .detail-section p {
-            font-size: 14px;
-            line-height: 1.85;
-            color: #665C53;
-            margin-bottom: 10px;
-        }
-
-        .detail-section ul {
-            padding-left: 20px;
-            margin: 10px 0;
-        }
-
-        .detail-section li {
-            font-size: 14px;
-            line-height: 1.8;
-            color: #665C53;
-            margin-bottom: 7px;
-        }
-
-        /* TECHNICAL ARCHITECTURE */
-
-        .technical-box {
-            background: #F7F3ED;
-            border-left: 3px solid #79543B;
-            padding: 17px 19px;
-            border-radius: 5px;
-            margin: 18px 0 25px;
-        }
-
-        .technical-box strong {
-            display: block;
-            font-size: 12px;
-            color: #4B3326;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 8px;
-        }
-
-        .technical-box p {
-            font-size: 13px;
-            line-height: 1.8;
             color: #66594F;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0 0 20px;
+        }
+
+        /* HIGHLIGHTS */
+
+        .project-highlights {
+            background: #F7F3ED;
+            border-radius: 9px;
+            padding: 15px 17px;
+            margin-bottom: 20px;
+        }
+
+        .project-highlights h3 {
+            color: #4B3326;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0 10px;
+        }
+
+        .project-highlights ul {
+            padding-left: 18px;
             margin: 0;
+        }
+
+        .project-highlights li {
+            color: #66594F;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 5px;
+        }
+
+        .project-highlights li:last-child {
+            margin-bottom: 0;
         }
 
         /* TECHNOLOGY TAGS */
 
         .skills-title {
-            font-size: 13px;
-            font-weight: 700;
             color: #4B3326;
-            margin-bottom: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 10px;
         }
 
         .work-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 9px;
+            gap: 7px;
+            margin-bottom: 22px;
         }
 
         .work-tags span {
             background: #E9DDCE;
             color: #4B3326;
             border: 1px solid #DFCEBD;
-            padding: 7px 12px;
+            padding: 6px 10px;
             border-radius: 20px;
-            font-size: 12px;
-            font-weight: 500;
+            font-size: 11px;
+            font-weight: 600;
         }
 
-        /* PROJECT SEPARATOR */
+        /* VIEW MORE BUTTON */
 
-        .project-end {
+        .view-more {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 12px;
-            margin-top: 28px;
-            color: #927A66;
-            font-size: 12px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
+            margin-top: auto;
+            padding: 13px 17px;
+            background: #79543B;
+            color: #FFFFFF;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
         }
 
-        .project-end::after {
-            content: "";
-            height: 1px;
-            background: #E5D9CC;
-            flex: 1;
+        .view-more:hover {
+            background: #4B3326;
+            padding-left: 21px;
+        }
+
+        .view-more span {
+            font-size: 18px;
+        }
+
+        /* SECOND CARD - DARK STYLE */
+
+        .work-item.metro {
+            background: #30251F;
+            border-color: #30251F;
+        }
+
+        .work-item.metro .work-category {
+            color: #D8BFA7;
+        }
+
+        .work-item.metro .work-description h2 {
+            color: #F7F3ED;
+        }
+
+        .work-item.metro .project-intro {
+            color: #D8CFC5;
+        }
+
+        .work-item.metro .project-highlights {
+            background: #44372E;
+        }
+
+        .work-item.metro .project-highlights h3 {
+            color: #E9DDCE;
+        }
+
+        .work-item.metro .project-highlights li {
+            color: #D8CFC5;
+        }
+
+        .work-item.metro .skills-title {
+            color: #E9DDCE;
+        }
+
+        .work-item.metro .work-tags span {
+            background: #44372E;
+            border-color: #5B493D;
+            color: #E9DDCE;
+        }
+
+        .work-item.metro .view-more {
+            background: #E9DDCE;
+            color: #4B3326;
+        }
+
+        .work-item.metro .view-more:hover {
+            background: #FFFFFF;
         }
 
         /* BOTTOM SECTION */
 
         .closing-section {
+            margin-top: 60px;
+            padding: 30px;
             text-align: center;
             background: #F7F3ED;
-            border-radius: 12px;
-            padding: 35px 25px;
-            margin-top: 65px;
+            border-radius: 13px;
         }
 
         .closing-section h2 {
@@ -309,34 +302,25 @@
         }
 
         .closing-section p {
-            max-width: 650px;
+            max-width: 700px;
             margin: auto;
             color: #66594F;
             font-size: 14px;
             line-height: 1.8;
         }
 
-        /* RESPONSIVE DESIGN */
+        /* RESPONSIVE */
 
-        @media (max-width: 900px) {
+        @media (max-width: 850px) {
 
-            .work-item,
-            .work-item.reverse {
+            .projects-grid {
                 grid-template-columns: 1fr;
-                gap: 25px;
-            }
-
-            .work-item.reverse .work-image,
-            .work-item.reverse .work-description {
-                order: unset;
-            }
-
-            .work-image {
-                position: static;
+                max-width: 650px;
+                margin: auto;
             }
 
             .work-image img {
-                height: 330px;
+                height: 300px;
             }
 
         }
@@ -348,35 +332,24 @@
             }
 
             .work-heading {
-                margin-bottom: 40px;
+                margin-bottom: 35px;
             }
 
-            .project-counter {
-                gap: 20px;
-                margin-bottom: 40px;
-            }
-
-            .counter-item {
-                min-width: 100px;
-            }
-
-            .work-item {
-                padding: 17px;
-                margin-bottom: 30px;
-                gap: 22px;
-            }
-
-            .work-image img {
-                height: 240px;
+            .work-description {
+                padding: 20px;
             }
 
             .work-description h2 {
-                font-size: 25px;
+                font-size: 21px;
+            }
+
+            .work-image img {
+                height: 220px;
             }
 
             .closing-section {
-                margin-top: 40px;
-                padding: 28px 18px;
+                margin-top: 35px;
+                padding: 25px 18px;
             }
 
         }
@@ -427,10 +400,10 @@
             <h1>Projects & Experience</h1>
 
             <p>
-                From academic design projects to real-world
-                engineering environments, each experience
-                contributes to my technical development and
-                understanding of electrical engineering.
+                From designing intelligent electronic systems
+                to discovering large-scale electrical infrastructure,
+                these experiences reflect my growing interest in
+                engineering, automation and innovative technologies.
             </p>
 
             <div class="heading-line"></div>
@@ -438,58 +411,22 @@
         </section>
 
 
-        <!-- PROJECT OVERVIEW -->
+        <!-- PROJECTS -->
 
-        <section class="project-counter">
-
-            <div class="counter-item">
-                <strong>02</strong>
-                <span>Experiences</span>
-            </div>
-
-            <div class="counter-item">
-                <strong>01</strong>
-                <span>Academic Project</span>
-            </div>
-
-            <div class="counter-item">
-                <strong>01</strong>
-                <span>Professional Project</span>
-            </div>
-
-        </section>
+        <section class="projects-grid">
 
 
-        <!-- =====================================
-             PROJECT 01 - BTS
-        ===================================== -->
+            <!-- =================================
+                 PROJECT 01 - BTS
+            ================================== -->
 
-        <section class="work-item">
+            <article class="work-item">
 
-            <!-- IMAGE -->
+                <div class="work-image">
 
-            <div class="work-image">
-
-                <img
-                    src="images/projects/pro.jpeg"
-                    alt="Intelligent Lighting and Security System">
-
-                <p class="image-caption">
-                    Intelligent lighting and security system prototype
-                </p>
-
-            </div>
-
-
-            <!-- DESCRIPTION -->
-
-            <div class="work-description">
-
-                <div class="project-topline">
-
-                    <span class="work-category">
-                        ACADEMIC PROJECT · CFPT SÉNÉGAL-JAPON
-                    </span>
+                    <img
+                        src="images/projects/pro.jpeg"
+                        alt="Intelligent Lighting and Security System">
 
                     <span class="project-number">
                         PROJECT 01
@@ -498,217 +435,89 @@
                 </div>
 
 
-                <h2>
-                    Intelligent Lighting
-                    & Security System
-                </h2>
+                <div class="work-description">
 
+                    <span class="work-category">
+                        ACADEMIC PROJECT · CFPT SÉNÉGAL-JAPON
+                    </span>
 
-                <p class="project-intro">
+                    <h2>
+                        Intelligent Lighting
+                        & Security System
+                    </h2>
 
-                    Developed as part of my BTS in Industrial
-                    Computing and Networks, this project focused
-                    on designing an intelligent lighting management
-                    system integrating automatic control and
-                    intrusion detection.
-
-                </p>
-
-
-                <!-- OBJECTIVES -->
-
-                <div class="detail-section">
-
-                    <h3>Project Objectives</h3>
-
-                    <p>
-
-                        The main objective was to automate lighting
-                        according to ambient brightness and human
-                        presence, while improving security through
-                        an alert system.
-
+                    <p class="project-intro">
+                        Developed as part of my BTS in Industrial
+                        Computing and Networks, this project focuses
+                        on designing an intelligent lighting system
+                        combining automatic control, presence detection
+                        and intrusion alerts.
                     </p>
 
-                    <ul>
 
-                        <li>
-                            Automatically control lighting according
-                            to ambient brightness.
-                        </li>
+                    <div class="project-highlights">
 
-                        <li>
-                            Detect presence using an ultrasonic sensor.
-                        </li>
+                        <h3>Project Highlights</h3>
 
-                        <li>
-                            Manage operating hours through a real-time clock.
-                        </li>
+                        <ul>
+                            <li>
+                                Automatic lighting based on brightness
+                                and detected presence.
+                            </li>
 
-                        <li>
-                            Trigger an intrusion alert outside predefined
-                            operating hours.
-                        </li>
+                            <li>
+                                Scheduled operation and intrusion alerts.
+                            </li>
 
-                    </ul>
+                            <li>
+                                Remote monitoring through Blynk.
+                            </li>
+                        </ul>
 
-                </div>
+                    </div>
 
 
-                <!-- TECHNICAL APPROACH -->
-
-                <div class="detail-section">
-
-                    <h3>Technical Design & Operation</h3>
-
-                    <p>
-
-                        The system is based on an ESP32 microcontroller
-                        that processes information collected by different
-                        sensors.
-
-                    </p>
-
-                    <p>
-
-                        An LDR sensor measures ambient brightness,
-                        while an HC-SR04 ultrasonic sensor detects
-                        the presence of an object or person.
-
-                    </p>
-
-                    <p>
-
-                        A relay controls the lighting, and a buzzer
-                        provides an audible alert when an intrusion
-                        is detected outside the scheduled operating
-                        hours.
-
-                    </p>
-
-                    <p>
-
-                        The DS3231 real-time clock manages the
-                        operating schedule, while the Blynk
-                        application enables remote monitoring
-                        and notifications.
-
-                    </p>
-
-                </div>
-
-
-                <!-- SYSTEM ARCHITECTURE -->
-
-                <div class="technical-box">
-
-                    <strong>System Architecture</strong>
-
-                    <p>
-
-                        ESP32 → Sensor Data Acquisition →
-                        Processing & Decision Making →
-                        Relay / Buzzer Activation →
-                        Remote Monitoring through Blynk.
-
-                    </p>
-
-                </div>
-
-
-                <!-- TOOLS -->
-
-                <div class="detail-section">
-
-                    <h3>Tools & Technologies</h3>
-
-                    <p>
-                        The project involved embedded systems,
-                        electronics, programming and simulation.
-                    </p>
+                    <div class="skills-title">
+                        TOOLS & TECHNOLOGIES
+                    </div>
 
                     <div class="work-tags">
 
                         <span>ESP32</span>
                         <span>Arduino</span>
-                        <span>Embedded Systems</span>
                         <span>IoT</span>
                         <span>Blynk</span>
-                        <span>LDR Sensor</span>
                         <span>HC-SR04</span>
                         <span>DS3231</span>
-                        <span>Relay</span>
                         <span>Proteus</span>
 
                     </div>
 
-                </div>
 
+                    <!-- VIEW MORE -->
 
-                <!-- SKILLS -->
-
-                <div class="detail-section">
-
-                    <h3>Skills Developed</h3>
-
-                    <ul>
-
-                        <li>Embedded systems programming.</li>
-
-                        <li>Sensor integration and data acquisition.</li>
-
-                        <li>Electronic system design.</li>
-
-                        <li>Automation and control logic.</li>
-
-                        <li>Simulation and system testing.</li>
-
-                    </ul>
+                    <a href="lighting-project.html" class="view-more">
+                        <span>View more details</span>
+                        <span>↗</span>
+                    </a>
 
                 </div>
 
-
-                <div class="project-end">
-                    Academic Project
-                </div>
-
-            </div>
-
-        </section>
+            </article>
 
 
 
-        <!-- =====================================
-             PROJECT 02 - METRO LINE C
-        ===================================== -->
+            <!-- =================================
+                 PROJECT 02 - METRO LINE C
+            ================================== -->
 
-        <section class="work-item reverse">
+            <article class="work-item metro">
 
+                <div class="work-image">
 
-            <!-- IMAGE -->
-
-            <div class="work-image">
-
-                <img
-                    src="images/projects/metroc.jpeg"
-                    alt="Toulouse Metro Line C infrastructure">
-
-                <p class="image-caption">
-                    Toulouse Metro Line C – Electrical infrastructure
-                </p>
-
-            </div>
-
-
-            <!-- DESCRIPTION -->
-
-            <div class="work-description">
-
-                <div class="project-topline">
-
-                    <span class="work-category">
-                        PROFESSIONAL EXPERIENCE · EQUANS
-                    </span>
+                    <img
+                        src="images/projects/metroc.jpeg"
+                        alt="Toulouse Metro Line C electrical infrastructure">
 
                     <span class="project-number">
                         PROJECT 02
@@ -717,140 +526,51 @@
                 </div>
 
 
-                <h2>
-                    Toulouse Metro Line C
-                </h2>
+                <div class="work-description">
 
+                    <span class="work-category">
+                        PROFESSIONAL EXPERIENCE · EQUANS
+                    </span>
 
-                <p class="project-intro">
+                    <h2>
+                        Toulouse Metro Line C
+                    </h2>
 
-                    My current professional experience takes place
-                    at Ineo Equans Toulouse, within the framework
-                    of Toulouse Metro Line C, a major urban
-                    railway infrastructure project.
-
-                </p>
-
-
-                <!-- OVERVIEW -->
-
-                <div class="detail-section">
-
-                    <h3>Project Overview</h3>
-
-                    <p>
-
-                        The construction of a new metro line requires
-                        the integration of complex electrical
-                        infrastructure and technical installations
-                        designed to ensure reliable railway operation.
-
+                    <p class="project-intro">
+                        Through my apprenticeship at Ineo Equans
+                        Toulouse, I am discovering the electrical
+                        infrastructure involved in the construction
+                        of Toulouse Metro Line C, a major urban
+                        transport project.
                     </p>
 
-                    <p>
 
-                        This environment provides an opportunity
-                        to discover how electrical engineering
-                        principles are applied to large-scale
-                        transport infrastructure.
+                    <div class="project-highlights">
 
-                    </p>
+                        <h3>Technical Environment</h3>
 
-                </div>
+                        <ul>
+                            <li>
+                                Electrical cable routing and cable trays.
+                            </li>
 
+                            <li>
+                                Technical pathways and under-platform
+                                installations.
+                            </li>
 
-                <!-- TECHNICAL ENVIRONMENT -->
+                            <li>
+                                Electrical substations and railway
+                                traction power supply.
+                            </li>
+                        </ul>
 
-                <div class="detail-section">
-
-                    <h3>Electrical Infrastructure</h3>
-
-                    <p>
-
-                        My professional environment exposes me
-                        to several technical areas related to
-                        railway electrical installations, including:
-
-                    </p>
-
-                    <ul>
-
-                        <li>
-                            Electrical cable routing and cable tray installations.
-                        </li>
-
-                        <li>
-                            Technical pathways and under-platform installations.
-                        </li>
-
-                        <li>
-                            Waterproofing interfaces and cable penetrations.
-                        </li>
-
-                        <li>
-                            Delivery and rectifier substations.
-                        </li>
-
-                        <li>
-                            Railway traction power supply systems.
-                        </li>
-
-                    </ul>
-
-                </div>
+                    </div>
 
 
-                <!-- ENGINEERING CONTEXT -->
-
-                <div class="technical-box">
-
-                    <strong>Engineering Context</strong>
-
-                    <p>
-
-                        Railway electrical infrastructure involves
-                        the coordination of power distribution,
-                        technical installations, cable routing
-                        and traction power supply systems.
-
-                    </p>
-
-                </div>
-
-
-                <!-- PROFESSIONAL DEVELOPMENT -->
-
-                <div class="detail-section">
-
-                    <h3>Professional Development</h3>
-
-                    <p>
-
-                        This experience allows me to connect
-                        engineering concepts studied during
-                        my academic training with their
-                        application in a real industrial environment.
-
-                    </p>
-
-                    <p>
-
-                        It also helps me develop a better
-                        understanding of technical documentation,
-                        electrical infrastructure and the
-                        coordination required in large-scale
-                        engineering projects.
-
-                    </p>
-
-                </div>
-
-
-                <!-- TECHNICAL SKILLS -->
-
-                <div class="detail-section">
-
-                    <h3>Technical Areas</h3>
+                    <div class="skills-title">
+                        TECHNICAL AREAS
+                    </div>
 
                     <div class="work-tags">
 
@@ -859,23 +579,24 @@
                         <span>Railway Systems</span>
                         <span>Power Distribution</span>
                         <span>Traction Systems</span>
-                        <span>Electrical Infrastructure</span>
-                        <span>Substations</span>
-                        <span>Technical Documentation</span>
+                        <span>Infrastructure</span>
 
                     </div>
 
+
+                    <!-- VIEW MORE -->
+
+                    <a href="metro-project.html" class="view-more">
+                        <span>View more details</span>
+                        <span>↗</span>
+                    </a>
+
                 </div>
 
+            </article>
 
-                <div class="project-end">
-                    Professional Experience
-                </div>
-
-            </div>
 
         </section>
-
 
 
         <!-- FINAL SECTION -->
@@ -885,16 +606,10 @@
             <h2>Learning Through Engineering</h2>
 
             <p>
-
-                Each project represents an opportunity to
-                develop new technical skills, understand
-                engineering challenges and connect theoretical
-                knowledge with practical applications.
-
-                My goal is to continue exploring innovative
-                solutions in electrical engineering,
-                electronics and intelligent systems.
-
+                Each experience helps me strengthen my technical
+                knowledge, explore new engineering challenges
+                and connect academic learning with practical
+                applications in the professional world.
             </p>
 
         </section>
@@ -906,9 +621,7 @@
     <!-- FOOTER -->
 
     <footer>
-
         © 2026 Maimouna Dieng | Engineering Portfolio
-
     </footer>
 
 
