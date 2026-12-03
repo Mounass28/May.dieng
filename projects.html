@@ -11,50 +11,54 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
-
         /* =====================================
-           PROJECTS PAGE - MAIN DESIGN
+           PROJECTS PAGE
         ===================================== */
 
-        .work-page {
-            max-width: 1250px;
+        body {
+            background: #F7F3ED;
+        }
+
+        .projects-page {
+            max-width: 1200px;
             margin: auto;
-            padding: 55px 6% 75px;
+            padding: 55px 6% 65px;
         }
 
         /* INTRODUCTION */
 
-        .work-heading {
-            max-width: 760px;
-            margin: 0 auto 55px;
+        .projects-header {
             text-align: center;
+            max-width: 720px;
+            margin: 0 auto 45px;
         }
 
-        .work-heading .eyebrow {
+        .projects-label {
             color: #79543B;
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
-        .work-heading h1 {
+        .projects-header h1 {
             color: #4B3326;
-            font-size: clamp(32px, 5vw, 46px);
-            margin: 15px 0;
+            font-size: clamp(32px, 4vw, 43px);
+            margin: 12px 0;
         }
 
-        .work-heading p {
+        .projects-header p {
             color: #66594F;
             font-size: 15px;
-            line-height: 1.8;
+            line-height: 1.7;
+            margin: 0;
         }
 
-        .heading-line {
-            width: 55px;
+        .header-line {
+            width: 48px;
             height: 3px;
             background: #79543B;
-            margin: 22px auto 0;
-            border-radius: 5px;
+            margin: 20px auto 0;
         }
 
         /* PROJECT GRID */
@@ -62,302 +66,238 @@
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 28px;
+            gap: 30px;
             align-items: stretch;
         }
 
         /* PROJECT CARD */
 
-        .work-item {
+        .project-card {
             background: #FFFFFF;
             border: 1px solid #E8DED3;
-            border-radius: 15px;
+            border-radius: 12px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            box-shadow: 0 8px 25px rgba(75, 51, 38, 0.06);
-            transition: transform 0.3s ease,
-                        box-shadow 0.3s ease;
+            min-width: 0;
+            box-shadow: 0 5px 20px rgba(75, 51, 38, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .work-item:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 16px 35px rgba(75, 51, 38, 0.12);
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(75, 51, 38, 0.12);
         }
 
-        /* IMAGE */
+        /* PROJECT IMAGE */
 
-        .work-image {
+        .project-image {
             position: relative;
+            width: 100%;
+            height: 245px;
             overflow: hidden;
             background: #E9DDCE;
         }
 
-        .work-image img {
+        .project-image img {
             display: block;
             width: 100%;
-            height: 255px;
+            height: 100%;
             object-fit: cover;
-            transition: transform 0.5s ease;
+            transition: transform 0.4s ease;
         }
 
-        .work-item:hover .work-image img {
-            transform: scale(1.04);
+        .project-card:hover .project-image img {
+            transform: scale(1.035);
         }
 
         .project-number {
             position: absolute;
-            top: 16px;
             left: 16px;
-            background: rgba(33, 30, 27, 0.85);
-            color: white;
-            padding: 8px 13px;
-            border-radius: 5px;
+            top: 16px;
+            background: #FFFFFF;
+            color: #4B3326;
+            padding: 8px 12px;
+            border-radius: 4px;
             font-size: 11px;
             font-weight: 700;
             letter-spacing: 1px;
         }
 
-        /* DESCRIPTION */
+        /* PROJECT CONTENT */
 
-        .work-description {
+        .project-content {
             padding: 25px;
             display: flex;
             flex-direction: column;
             flex: 1;
         }
 
-        .work-category {
+        .project-category {
             color: #79543B;
             font-size: 11px;
             font-weight: 700;
-            letter-spacing: 1.2px;
+            letter-spacing: 1px;
             margin-bottom: 12px;
         }
 
-        .work-description h2 {
+        .project-content h2 {
             color: #4B3326;
             font-size: 23px;
             line-height: 1.3;
-            margin: 0 0 14px;
+            margin: 0 0 13px;
         }
 
-        .project-intro {
+        .project-description {
             color: #66594F;
             font-size: 14px;
-            line-height: 1.8;
+            line-height: 1.75;
             margin: 0 0 20px;
         }
 
-        /* HIGHLIGHTS */
+        /* KEY POINTS */
 
-        .project-highlights {
-            background: #F7F3ED;
-            border-radius: 9px;
-            padding: 15px 17px;
-            margin-bottom: 20px;
+        .project-points {
+            margin: 0 0 20px;
+            padding: 0;
+            list-style: none;
         }
 
-        .project-highlights h3 {
-            color: #4B3326;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin: 0 0 10px;
-        }
-
-        .project-highlights ul {
-            padding-left: 18px;
-            margin: 0;
-        }
-
-        .project-highlights li {
-            color: #66594F;
+        .project-points li {
+            position: relative;
+            color: #51463E;
             font-size: 13px;
-            line-height: 1.7;
-            margin-bottom: 5px;
+            line-height: 1.6;
+            padding-left: 19px;
+            margin-bottom: 9px;
         }
 
-        .project-highlights li:last-child {
-            margin-bottom: 0;
+        .project-points li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 7px;
+            height: 7px;
+            background: #79543B;
+            border-radius: 50%;
         }
 
-        /* TECHNOLOGY TAGS */
+        /* TECHNOLOGIES */
 
-        .skills-title {
+        .technology-heading {
             color: #4B3326;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
+            letter-spacing: 1px;
             margin-bottom: 10px;
         }
 
-        .work-tags {
+        .technology-tags {
             display: flex;
             flex-wrap: wrap;
             gap: 7px;
-            margin-bottom: 22px;
+            margin-bottom: 24px;
         }
 
-        .work-tags span {
-            background: #E9DDCE;
-            color: #4B3326;
-            border: 1px solid #DFCEBD;
+        .technology-tags span {
+            display: inline-block;
+            background: #F3EAE0;
+            color: #5B4030;
+            border: 1px solid #E8D9C9;
             padding: 6px 10px;
-            border-radius: 20px;
+            border-radius: 4px;
             font-size: 11px;
             font-weight: 600;
         }
 
         /* VIEW MORE BUTTON */
 
-        .view-more {
-            display: flex;
+        .project-button {
+            display: flex !important;
+            width: 100%;
+            min-height: 46px;
+            box-sizing: border-box;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
             margin-top: auto;
-            padding: 13px 17px;
-            background: #79543B;
-            color: #FFFFFF;
-            border-radius: 7px;
-            text-decoration: none;
+            padding: 12px 16px;
+            background: #79543B !important;
+            color: #FFFFFF !important;
+            border: 1px solid #79543B;
+            border-radius: 5px;
+            text-decoration: none !important;
             font-size: 13px;
-            font-weight: 600;
-            transition: all 0.3s ease;
+            font-weight: 700;
+            opacity: 1 !important;
+            visibility: visible !important;
+            position: relative;
+            z-index: 2;
+            transition: background 0.25s ease;
         }
 
-        .view-more:hover {
-            background: #4B3326;
-            padding-left: 21px;
+        .project-button:hover {
+            background: #4B3326 !important;
+            border-color: #4B3326;
+            color: #FFFFFF !important;
         }
 
-        .view-more span {
-            font-size: 18px;
+        .project-button span:last-child {
+            font-size: 19px;
         }
 
-        /* SECOND CARD - DARK STYLE */
+        /* BOTTOM TEXT */
 
-        .work-item.metro {
-            background: #30251F;
-            border-color: #30251F;
-        }
-
-        .work-item.metro .work-category {
-            color: #D8BFA7;
-        }
-
-        .work-item.metro .work-description h2 {
-            color: #F7F3ED;
-        }
-
-        .work-item.metro .project-intro {
-            color: #D8CFC5;
-        }
-
-        .work-item.metro .project-highlights {
-            background: #44372E;
-        }
-
-        .work-item.metro .project-highlights h3 {
-            color: #E9DDCE;
-        }
-
-        .work-item.metro .project-highlights li {
-            color: #D8CFC5;
-        }
-
-        .work-item.metro .skills-title {
-            color: #E9DDCE;
-        }
-
-        .work-item.metro .work-tags span {
-            background: #44372E;
-            border-color: #5B493D;
-            color: #E9DDCE;
-        }
-
-        .work-item.metro .view-more {
-            background: #E9DDCE;
-            color: #4B3326;
-        }
-
-        .work-item.metro .view-more:hover {
-            background: #FFFFFF;
-        }
-
-        /* BOTTOM SECTION */
-
-        .closing-section {
-            margin-top: 60px;
-            padding: 30px;
+        .projects-footer {
+            margin-top: 45px;
             text-align: center;
-            background: #F7F3ED;
-            border-radius: 13px;
         }
 
-        .closing-section h2 {
-            color: #4B3326;
-            font-size: 23px;
-            margin-bottom: 12px;
-        }
-
-        .closing-section p {
-            max-width: 700px;
-            margin: auto;
+        .projects-footer p {
             color: #66594F;
             font-size: 14px;
-            line-height: 1.8;
+            line-height: 1.7;
+            max-width: 650px;
+            margin: auto;
         }
 
         /* RESPONSIVE */
 
         @media (max-width: 850px) {
-
             .projects-grid {
                 grid-template-columns: 1fr;
-                max-width: 650px;
+                max-width: 620px;
                 margin: auto;
             }
-
-            .work-image img {
-                height: 300px;
-            }
-
         }
 
         @media (max-width: 600px) {
-
-            .work-page {
-                padding: 35px 17px 55px;
+            .projects-page {
+                padding: 38px 17px 45px;
             }
 
-            .work-heading {
-                margin-bottom: 35px;
+            .projects-header {
+                margin-bottom: 30px;
             }
 
-            .work-description {
+            .project-image {
+                height: 215px;
+            }
+
+            .project-content {
                 padding: 20px;
             }
 
-            .work-description h2 {
+            .project-content h2 {
                 font-size: 21px;
             }
 
-            .work-image img {
-                height: 220px;
+            .projects-footer {
+                margin-top: 30px;
             }
-
-            .closing-section {
-                margin-top: 35px;
-                padding: 25px 18px;
-            }
-
         }
-
     </style>
-
 </head>
-
 
 <body>
 
@@ -371,7 +311,6 @@
 
         <nav>
             <ul class="nav-links">
-
                 <li><a href="index.html">Welcome</a></li>
                 <li><a href="projects.html" class="active">Projects</a></li>
                 <li><a href="career.html">Career</a></li>
@@ -379,110 +318,77 @@
                 <li><a href="passions.html">Passions</a></li>
                 <li><a href="civic-engament.html">Engagement</a></li>
                 <li><a href="contact.html">Contact</a></li>
-
             </ul>
         </nav>
 
     </header>
 
 
-    <main class="work-page">
+    <main class="projects-page">
 
+        <!-- INTRODUCTION -->
 
-        <!-- PAGE INTRODUCTION -->
+        <section class="projects-header">
 
-        <section class="work-heading">
-
-            <div class="eyebrow">
-                MY WORK & EXPERIENCE
-            </div>
+            <span class="projects-label">My Work & Experience</span>
 
             <h1>Projects & Experience</h1>
 
             <p>
-                From designing intelligent electronic systems
-                to discovering large-scale electrical infrastructure,
-                these experiences reflect my growing interest in
-                engineering, automation and innovative technologies.
+                Discover the projects and professional experiences
+                through which I develop my skills in electronics,
+                automation and electrical engineering.
             </p>
 
-            <div class="heading-line"></div>
+            <div class="header-line"></div>
 
         </section>
 
 
-        <!-- PROJECTS -->
+        <!-- PROJECT CARDS -->
 
         <section class="projects-grid">
 
+            <!-- PROJECT 01 -->
 
-            <!-- =================================
-                 PROJECT 01 - BTS
-            ================================== -->
+            <article class="project-card">
 
-            <article class="work-item">
-
-                <div class="work-image">
+                <div class="project-image">
 
                     <img
                         src="images/projects/pro.jpeg"
                         alt="Intelligent Lighting and Security System">
 
-                    <span class="project-number">
-                        PROJECT 01
-                    </span>
+                    <span class="project-number">PROJECT 01</span>
 
                 </div>
 
+                <div class="project-content">
 
-                <div class="work-description">
-
-                    <span class="work-category">
+                    <span class="project-category">
                         ACADEMIC PROJECT · CFPT SÉNÉGAL-JAPON
                     </span>
 
-                    <h2>
-                        Intelligent Lighting
-                        & Security System
-                    </h2>
+                    <h2>Intelligent Lighting & Security System</h2>
 
-                    <p class="project-intro">
-                        Developed as part of my BTS in Industrial
-                        Computing and Networks, this project focuses
-                        on designing an intelligent lighting system
-                        combining automatic control, presence detection
-                        and intrusion alerts.
+                    <p class="project-description">
+                        Designed as part of my BTS in Industrial Computing
+                        and Networks, this project combines automatic
+                        lighting control, presence detection and intrusion
+                        alerts in an intelligent system.
                     </p>
 
+                    <ul class="project-points">
+                        <li>Automatic lighting based on brightness and presence.</li>
+                        <li>Scheduled operation and intrusion detection.</li>
+                        <li>Remote monitoring and notifications through Blynk.</li>
+                    </ul>
 
-                    <div class="project-highlights">
-
-                        <h3>Project Highlights</h3>
-
-                        <ul>
-                            <li>
-                                Automatic lighting based on brightness
-                                and detected presence.
-                            </li>
-
-                            <li>
-                                Scheduled operation and intrusion alerts.
-                            </li>
-
-                            <li>
-                                Remote monitoring through Blynk.
-                            </li>
-                        </ul>
-
-                    </div>
-
-
-                    <div class="skills-title">
+                    <div class="technology-heading">
                         TOOLS & TECHNOLOGIES
                     </div>
 
-                    <div class="work-tags">
-
+                    <div class="technology-tags">
                         <span>ESP32</span>
                         <span>Arduino</span>
                         <span>IoT</span>
@@ -490,14 +396,10 @@
                         <span>HC-SR04</span>
                         <span>DS3231</span>
                         <span>Proteus</span>
-
                     </div>
 
-
-                    <!-- VIEW MORE -->
-
-                    <a href="lighting-project.html" class="view-more">
-                        <span>View more details</span>
+                    <a href="lighting-project.html" class="project-button">
+                        <span>View project details</span>
                         <span>↗</span>
                     </a>
 
@@ -506,88 +408,56 @@
             </article>
 
 
+            <!-- PROJECT 02 -->
 
-            <!-- =================================
-                 PROJECT 02 - METRO LINE C
-            ================================== -->
+            <article class="project-card">
 
-            <article class="work-item metro">
-
-                <div class="work-image">
+                <div class="project-image">
 
                     <img
                         src="images/projects/metroc.jpeg"
                         alt="Toulouse Metro Line C electrical infrastructure">
 
-                    <span class="project-number">
-                        PROJECT 02
-                    </span>
+                    <span class="project-number">PROJECT 02</span>
 
                 </div>
 
+                <div class="project-content">
 
-                <div class="work-description">
-
-                    <span class="work-category">
-                        PROFESSIONAL EXPERIENCE · EQUANS
+                    <span class="project-category">
+                        PROFESSIONAL EXPERIENCE · INEO EQUANS
                     </span>
 
-                    <h2>
-                        Toulouse Metro Line C
-                    </h2>
+                    <h2>Toulouse Metro Line C</h2>
 
-                    <p class="project-intro">
-                        Through my apprenticeship at Ineo Equans
-                        Toulouse, I am discovering the electrical
-                        infrastructure involved in the construction
-                        of Toulouse Metro Line C, a major urban
-                        transport project.
+                    <p class="project-description">
+                        Through my apprenticeship at Ineo Equans Toulouse,
+                        I am discovering the electrical infrastructure
+                        involved in the construction of Toulouse Metro
+                        Line C, a major urban transport project.
                     </p>
 
+                    <ul class="project-points">
+                        <li>Electrical cable routing and cable trays.</li>
+                        <li>Technical pathways and under-platform installations.</li>
+                        <li>Substations and railway traction power supply.</li>
+                    </ul>
 
-                    <div class="project-highlights">
-
-                        <h3>Technical Environment</h3>
-
-                        <ul>
-                            <li>
-                                Electrical cable routing and cable trays.
-                            </li>
-
-                            <li>
-                                Technical pathways and under-platform
-                                installations.
-                            </li>
-
-                            <li>
-                                Electrical substations and railway
-                                traction power supply.
-                            </li>
-                        </ul>
-
-                    </div>
-
-
-                    <div class="skills-title">
+                    <div class="technology-heading">
                         TECHNICAL AREAS
                     </div>
 
-                    <div class="work-tags">
-
+                    <div class="technology-tags">
                         <span>Equans</span>
                         <span>Electrical Engineering</span>
                         <span>Railway Systems</span>
                         <span>Power Distribution</span>
                         <span>Traction Systems</span>
                         <span>Infrastructure</span>
-
                     </div>
 
-
-                    <!-- VIEW MORE -->
-
-                    <a href="metro-project.html" class="view-more">
-                        <span>View more details</span>
+                    <a href="metro-project.html" class="project-button">
+                        <span>View project details</span>
                         <span>↗</span>
                     </a>
 
@@ -595,25 +465,20 @@
 
             </article>
 
-
         </section>
 
 
-        <!-- FINAL SECTION -->
+        <!-- CONCLUSION -->
 
-        <section class="closing-section">
-
-            <h2>Learning Through Engineering</h2>
+        <section class="projects-footer">
 
             <p>
-                Each experience helps me strengthen my technical
-                knowledge, explore new engineering challenges
-                and connect academic learning with practical
-                applications in the professional world.
+                Each project represents an opportunity to apply my
+                knowledge, develop practical skills and explore
+                new engineering challenges.
             </p>
 
         </section>
-
 
     </main>
 
@@ -623,7 +488,6 @@
     <footer>
         © 2026 Maimouna Dieng | Engineering Portfolio
     </footer>
-
 
 </body>
 </html>
